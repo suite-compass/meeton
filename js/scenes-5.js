@@ -79,7 +79,7 @@ Scenes.ajouter({
       B: { texte: 'J’en parle à {Maman}.',
            suite: '[Elle|Il] m’écoute. [Elle|Il] peut m’aider.' },
       C: { texte: 'Je frappe.',
-           suite: 'Quelqu’un a mal, et le problème est toujours là.' },
+           suite: 'Quelqu’un a mal. Je peux être en colère. Mais je ne frappe pas.' },
       D: { texte: 'Je n’en parle pas.',
            suite: 'Ça peut recommencer. Je n’ai pas à garder ça pour moi.' }
     },
@@ -94,7 +94,8 @@ Scenes.ajouter({
         A: { suite: 'La réponse ne change pas. Samir s’arrête. Il ne savait pas que ça me blessait.',
              dit: { moi: 'Arrête.', samir: 'Pardon.' } },
         B: { suite: 'La réponse ne change pas. Samir s’arrête. Il ne savait pas que ça me blessait.',
-             dit: { samir: 'Pardon.' } }
+             dit: { samir: 'Pardon.' } },
+        C: { suite: 'Samir a mal. Je peux être en colère. Mais je ne frappe pas.' }
       }
     }
   },

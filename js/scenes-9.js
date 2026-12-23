@@ -129,7 +129,7 @@ Scenes.ajouter({
       A: { texte: 'Je vais au calme.',
            suite: 'Je respire. Ça va mieux.' },
       C: { texte: 'Je tape sur la table.',
-           suite: 'J’ai mal à la main.',
+           suite: 'J’ai mal à la main. Je peux être en colère. Mais je ne me fais pas mal.',
            dit: { moi: 'Aïe !' } },
       D: { texte: 'Je crie sur Léa.',
            suite: 'Léa a peur. Elle n’a rien fait.',

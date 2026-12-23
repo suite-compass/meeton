@@ -54,7 +54,7 @@ Scenes.ajouter({
            suite: 'La vendeuse m’appelle. Je n’ai pas payé.',
            dit: { vendeuse: 'Attendez !' } },
       D: { texte: 'Je jette mes pièces.',
-           suite: 'Les pièces tombent par terre. La vendeuse est fâchée.' }
+           suite: 'Les pièces sont par terre. Je peux être en colère. Mais je ne jette pas les pièces.' }
     },
     si: {
       bouton: 'Et s’il me manquait deux euros ?',
@@ -82,7 +82,7 @@ Scenes.ajouter({
       B: { texte: 'Je mange la salade.',
            suite: 'Elle est bonne. Je la garde.' },
       C: { texte: 'Je pousse l’assiette par terre.',
-           suite: 'La salade est par terre. Le serveur est fâché.' },
+           suite: 'La salade est par terre. Je peux être en colère. Mais je ne jette pas l’assiette.' },
       D: { texte: 'Je ne mange pas.',
            suite: 'J’ai faim. Le serveur ne sait pas pourquoi.',
            pense: { serveur: 'Un problème ?' } }
@@ -208,7 +208,7 @@ Scenes.ajouter({
       B: { texte: 'Je serre une balle.',
            suite: 'Serrer la balle m’aide. C’est bientôt fini.' },
       C: { texte: 'Je lui mords le doigt.',
-           suite: 'Elle a mal. Elle retire sa main.',
+           suite: 'Elle a mal. J’ai mal aussi. Mais je ne mords pas.',
            dit: { dentiste: 'Aïe !' } },
       D: { texte: 'Je pousse son bras.',
            suite: 'Son outil pique. Je peux me blesser.' }
@@ -340,7 +340,7 @@ Scenes.ajouter({
       B: { texte: 'Je lui donne un autre jeu.',
            suite: 'Samir me rend l’avion. Il prend la manette.' },
       C: { texte: 'Je tire sur l’avion.',
-           suite: 'L’avion est cassé.' },
+           suite: 'L’avion est cassé. Je peux avoir peur. Mais je ne tire pas.' },
       D: { texte: 'Je ne dis rien.',
            suite: 'Samir joue avec. J’ai toujours peur.',
            pense: { moi: 'Mon avion…' } }
@@ -373,7 +373,7 @@ Scenes.ajouter({
       B: { texte: 'Je vais dans ma chambre.',
            suite: 'Je me repose. Après, je retourne les voir.' },
       C: { texte: 'Je pousse Léa dehors.',
-           suite: 'Léa est triste. Elle ne sait pas pourquoi.' },
+           suite: 'Léa est triste. Je peux vouloir du calme. Mais je ne pousse pas.' },
       D: { texte: 'J’éteins la lumière.',
            suite: 'Samir ne voit plus rien.',
            dit: { samir: 'Hé ! La lumière !' } }

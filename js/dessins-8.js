@@ -353,7 +353,7 @@
     suites: {
       A: jeu('Je parle à Samir. On sourit tous les deux.', { air: 'ravi' }, { air: 'content' }, [TAS], { moi: { x: 116 }, samir: { x: 368 } }),
       B: jeu('Samir mélange les cartes. On sourit.', { air: 'content', ...tient }, { air: 'content' }, [TAS, ...SIENNES], { moi: { x: 116 }, samir: { x: 368 } }),
-      C: jeu('Les cartes volent. Samir a l’air triste.', { air: 'triste' }, { air: 'fache', loin: 'tendu' }, [pose('cartesVolent', 252, 200, { s: 1.1 })]),
+      C: jeu('Les cartes volent. Samir a l’air triste.', { air: 'triste' }, { air: 'fache', loin: 'tendu' }, [pose('cartesVolent', 238, 204, { s: .8 })]),
       D: jeu('Je montre Samir du doigt. Il a l’air triste.', { air: 'triste', ...tient }, { air: 'fache', loin: { m: [90, -100], coude: 1, main: 'un' } }, [TAS, ...SIENNES], { moi: { x: 130 } })
     },
     si: {

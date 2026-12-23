@@ -48,7 +48,7 @@ Scenes.ajouter({
       B: { texte: 'Je goûte un peu.',
            suite: 'Je n’aime pas. Je laisse le reste.' },
       C: { texte: 'Je jette mon assiette.',
-           suite: 'Il y a du poisson par terre. {Maman} est [fâchée|fâché].' },
+           suite: 'Il y a du poisson par terre. Je peux ne pas aimer. Mais je ne jette pas l’assiette.' },
       D: { texte: 'Je dis : « Beurk ! »',
            suite: '{Maman} est triste. [Elle|Il] a cuisiné longtemps.',
            dit: { moi: 'Beurk !' } }
@@ -62,7 +62,7 @@ Scenes.ajouter({
       suites: {
         A: { suite: 'Léa me propose du pain.',
              dit: { lea: 'Tu veux du pain ?' } },
-        C: { suite: 'Il y a du poisson par terre. Léa est fâchée.' },
+        C: { suite: 'Il y a du poisson par terre. Je peux ne pas aimer. Mais je ne jette pas l’assiette.' },
         D: { suite: 'Léa est triste. Elle a cuisiné pour moi.',
              dit: { moi: 'Beurk !' } }
       }
@@ -116,7 +116,7 @@ Scenes.ajouter({
       B: { texte: 'Je mets mon casque.',
            suite: 'Je n’entends plus la musique.' },
       C: { texte: 'Je tape dans le mur.',
-           suite: 'Elle a peur. Elle ne sait pas qui tape.',
+           suite: 'Elle a peur. Je peux être en colère. Mais je ne tape pas dans le mur.',
            pense: { diallo: 'C’est quoi, ce bruit ?' } },
       D: { texte: 'Je mets ma musique plus fort.',
            suite: 'Il y a encore plus de bruit.' }
@@ -308,7 +308,7 @@ Scenes.ajouter({
       B: { texte: 'J’en coupe un autre.',
            suite: 'Cette fois, il a la bonne taille.' },
       C: { texte: 'Je déchire le papier.',
-           suite: 'Il y a des morceaux partout.' },
+           suite: 'Il y a des morceaux partout. Je peux être en colère. Mais je ne déchire pas le papier.' },
       D: { texte: 'Je le cache.',
            suite: 'Monsieur Martin cherche le papier.',
            dit: { martin: 'Où est le papier ?' } }
@@ -338,10 +338,10 @@ Scenes.ajouter({
       B: { texte: 'J’attends.',
            suite: 'Samir finit. Il me rend la colle.' },
       C: { texte: 'Je tape Samir.',
-           suite: 'Samir a mal. Il ne comprend pas.',
+           suite: 'Samir a mal. Je peux être en colère. Mais je ne tape pas.',
            dit: { samir: 'Aïe !' } },
       D: { texte: 'Je crie : « Voleur ! »',
-           suite: 'Samir est triste. Il voulait me la rendre.',
+           suite: 'Samir est triste. Je peux être en colère. Mais je n’insulte pas.',
            dit: { moi: 'VOLEUR !' } }
     },
     si: {
@@ -398,7 +398,7 @@ Scenes.ajouter({
   50: {
     titre: 'Samir gagne aux cartes',
     texte: 'Je joue aux cartes avec Samir. Il gagne.',
-    indice: 'On peut jouer encore une fois.',
+    indice: 'Je peux être en colère. On peut rejouer.',
     reponses: {
       A: { texte: 'Je dis : « Bien joué ! »',
            suite: 'Samir est content.',
@@ -407,7 +407,7 @@ Scenes.ajouter({
            suite: 'Samir mélange les cartes.',
            dit: { moi: 'On rejoue ?', samir: 'Oui !' } },
       C: { texte: 'Je jette les cartes.',
-           suite: 'Les cartes sont par terre. Samir ne veut plus jouer.' },
+           suite: 'Les cartes tombent. Je peux être en colère. Mais je ne jette pas les cartes.' },
       D: { texte: 'Je dis : « Tu as triché. »',
            suite: 'Samir est triste. Il n’a pas triché.',
            dit: { moi: 'Tu as triché.' } }
@@ -420,7 +420,8 @@ Scenes.ajouter({
       convient: 'AB',
       suites: {
         A: { suite: 'Samir a bien joué aussi. Il sourit.',
-             dit: { moi: 'Bien joué !', samir: 'Toi aussi !' } }
+             dit: { moi: 'Bien joué !', samir: 'Toi aussi !' } },
+        C: { suite: 'Les cartes tombent. Samir ne veut plus jouer.' }
       }
     }
   }
