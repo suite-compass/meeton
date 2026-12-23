@@ -272,6 +272,9 @@
       case 'triste':  return joues(.2) + oeil(.95) + sourcils(-7, 3) + nez + l(`M${X - 9} ${B + 5}Q${X} ${B - 6} ${X + 9} ${B + 5}`);
       case 'fache':   return joues(.34) + oeil(.95) + sourcils(5, -3) + nez + l(`M${X - 9} ${B + 4}Q${X} ${B - 4} ${X + 9} ${B + 4}`);
       case 'mal':     return joues(.36) + serres + sourcils(3, 0) + nez + l(`M${X - 9} ${B + 1}l4.500-4 4.500 4 4.500-4 4.500 4`);
+      /* Les sourcils seulement : la bouche reste neutre. */
+      case 'fronce':  return joues(.2) + oeil(.95) + sourcils(6, -3) + trait('M6-203v5M11-203v5', 2, fonce) + nez + l(`M${X - 8} ${B + 1}H${X + 8}`);
+      case 'souffle': return joues(.3) + clos + sourcils(-2, 1) + nez + ouverte(4.5, 4.5);
       case 'fatigue': return joues(.18) + clos + sourcils(-4, 2) + nez + ouverte(7, 9.5, 1);
       default:        return joues(.2) + oeil() + sourcils(0, 0) + nez + l(`M${X - 8} ${B}Q${X} ${B + 2.500} ${X + 8} ${B}`);
     }
@@ -331,7 +334,10 @@
   }
 
   function perso(o) {
-    const p = o.fiche || fiche(o.qui), c = COUPES[p.coupe], place = placer(o);
+    let p = o.fiche || fiche(o.qui);
+    /* Chez le coiffeur, le voile est retiré. */
+    if (o.coiffe && p.coupe === 'voile') p = { ...p, coupe: 'carre', teinte: '#3A2A26' };
+    const c = COUPES[p.coupe], place = placer(o);
     const pose = cote => {
       const v = o[cote] || 'repos';
       return typeof v === 'string' ? { ...(POSES[cote][v] || POSES[cote].repos) } : { coude: 1, ...v };
@@ -406,8 +412,8 @@
       r(382, 120, 6, 156, '#A79ABF') + '<path d="M356 122L370 82H400L414 122Z" fill="#FBE3A6"/><path d="M356 122L320 276H450L414 122Z" fill="#FFF6D8" opacity=".5"/>' + r(366, 272, 38, 6, '#A79ABF', 3) + plante(44, 276, .9),
 
     dehors: () => r(-300, 0, 1080, H, '#C9D3EC') + c(96, 58, 24, '#FBEFC9') + [[40, 34], [160, 40], [206, 84], [28, 110]].map(([x, y]) => c(x, y, 2.2, '#fff')).join('') +
-      arbre(60, 270, 1.1) + r(270, 0, 510, 272, '#E9CFC1') + r(296, 24, 50, 60, '#FCE9A9', 4) + r(400, 24, 50, 60, '#FCE9A9', 4) + r(319, 24, 4, 60, '#E9CFC1') + r(423, 24, 4, 60, '#E9CFC1') +
-      r(330, 118, 84, 154, '#FFFFFF', 4) + r(338, 126, 68, 146, '#C86F62', 3) + r(348, 138, 20, 46, '#DB8B7E', 2) + r(376, 138, 20, 46, '#DB8B7E', 2) + c(396, 206, 4, '#FBE3A6') +
+      arbre(60, 270, 1.1) + r(270, 0, 510, 272, '#E9CFC1') + r(290, 8, 50, 52, '#FCE9A9', 4) + r(404, 8, 50, 52, '#FCE9A9', 4) + r(313, 8, 4, 52, '#E9CFC1') + r(427, 8, 4, 52, '#E9CFC1') +
+      r(316, 74, 112, 198, '#FFFFFF', 4) + r(325, 83, 94, 189, '#C86F62', 3) + r(338, 98, 30, 62, '#DB8B7E', 2) + r(376, 98, 30, 62, '#DB8B7E', 2) + c(408, 188, 5, '#FBE3A6') +
       r(-300, 270, 1080, 70, '#B4AFC4') + r(312, 268, 120, 9, '#DAD4E0', 2)
   };
 
@@ -477,7 +483,7 @@
     const cadre = o.cadre || [L, H], gras = !!o.crie;
     let taille = o.taille || CORPS;
     /* Un prénom très long écrit plus petit, plutôt que de cacher le visage. */
-    const place = o.cote ? 118 : cadre[0] - 40, long = Math.max(...o.t.split(/[ \u00a0]/).map(m => mesurer(m, taille, gras))) + taille * 1.5;
+    const place = o.cote && cadre[0] < 300 ? 113 : cadre[0] - 40, long = Math.max(...o.t.split(o.cote ? ' ' : /[ \u00a0]/).map(m => mesurer(m, taille, gras))) + taille * 1.5;
     let max = o.max || 190;
     if (long > place) { taille = Math.max(12, Math.floor(taille * place / long)); max = Math.min(max, place - taille * 1.5 + 2); }
     const ligne = taille / CORPS * LIGNE;

@@ -92,11 +92,13 @@
   };
 
   /* ---- 12. Je n'ai pas compris ---- */
-  const etabli = [pose('table', 240, 296, { l: 560 }), pose('etagere', 250, 296)];
+  /* Du papier avec un rond à découper, des ciseaux et de la colle. */
+  const TABLE12 = pose('table', 240, 296, { l: 560 }), ROND = pose('aDecouper', 238, 266), COLLE = pose('colle', 176, 266, { s: .9 });
+  const etabli = [TABLE12, ROND, COLLE, pose('ciseaux', 308, 288)];
   const martin = o => lui('martin', { x: 364, ...o });
   const explique = [martin({ air: 'parle', loin: { la: [292, 262], coude: 1, main: 'tendue' } }), moi({ air: 'inquiet' })];
   const S12 = {
-    situation: image('atelier', 'Un atelier. Monsieur Martin me parle et montre une étagère à monter.', [...explique, ...etabli], { moi: { x: 128, taille: 30 } }),
+    situation: image('atelier', 'Un atelier d’arts plastiques. Monsieur Martin me parle et montre un papier à découper.', [...explique, ...etabli], { moi: { x: 128, taille: 30 } }),
     gestes: {
       A: avecBulle({ air: 'parle' }, { taille: 21, max: 90 }),
       B: avecBulle({ x: 44, air: 'parle', loin: { m: [60, -80], coude: 1, main: 'tendue' } }, { x: 150, y: 14, taille: 19, max: 84 }),
@@ -105,9 +107,9 @@
     },
     suites: {
       A: image('atelier', 'Monsieur Martin me parle, une main ouverte. J’écoute.', [martin({ air: 'content', loin: { m: [76, -96], coude: 1, main: 'ouverte', angle: -30 } }), moi({ x: 112, air: 'content' }), ...etabli], { moi: { x: 122, max: 170 }, martin: { x: 376 } }),
-      B: image('atelier', 'Monsieur Martin pose une planche sur l’étagère. Je regarde.', [martin({ x: 350, air: 'content', loin: { la: [272, 238], coude: 1 } }), moi({ x: 112, air: 'content', yeux: [2, 2] }), ...etabli, pose('planche', 250, 236), avec('martin', 284, 234, 184, { pouce: 1 })]),
-      C: image('atelier', 'Je m’éloigne. Monsieur Martin est seul devant l’étagère, l’air surpris.', [pied('moi', 58, { s: .56, regard: -1, jambes: 'marche', pres: 'marche' }), martin({ air: 'surpris' }), ...etabli], { martin: { x: 330 } }),
-      D: image('atelier', 'Monsieur Martin s’en va. Je suis devant l’étagère, l’air inquiet.', [pied('martin', 424, { s: .56, jambes: 'marche', pres: 'marche', air: 'content' }), moi({ x: 122, air: 'inquiet', pres: 'joue' }), ...etabli], { moi: { taille: 30, x: 150 } })
+      B: image('atelier', 'Monsieur Martin découpe le papier avec des ciseaux. Je regarde.', [martin({ x: 366, air: 'content', yeux: [2, 2], loin: { la: [288, 256], coude: 1 } }), moi({ x: 112, air: 'content', yeux: [2, 2] }), TABLE12, pose('aDecouper', 206, 266), pose('ciseaux', 262, 256), avec('martin', 286, 256, 184, { pouce: 1 })]),
+      C: image('atelier', 'Je m’éloigne. Monsieur Martin est seul devant la table, l’air surpris.', [pied('moi', 58, { s: .56, regard: -1, jambes: 'marche', pres: 'marche' }), martin({ air: 'surpris' }), ...etabli], { martin: { x: 330 } }),
+      D: image('atelier', 'Monsieur Martin s’en va. Je suis devant le papier et les ciseaux, l’air inquiet.', [pied('martin', 424, { s: .56, jambes: 'marche', pres: 'marche', air: 'content' }), moi({ x: 122, air: 'inquiet', pres: 'joue' }), ...etabli], { moi: { taille: 30, x: 150 } })
     },
     si: {
       situation: image('atelier', 'Monsieur Martin me parle. Il y a trois bulles à côté de lui.', [...explique, ...etabli, pose('message', 228, 66, { s: .8 }), pose('message', 262, 106, { s: .8 }), pose('message', 228, 146, { s: .8 })], { moi: { x: 118, taille: 30 } })

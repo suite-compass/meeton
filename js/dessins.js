@@ -116,7 +116,7 @@
     gestes: {
       A: avecBulle({ air: 'parle' }, { taille: 20 }),
       B: { plan: [{ objet: 'fauteuil', x: 100, y: 92, s: .58 }, { qui: 'moi', x: 98, y: 107, s: .4, air: 'clos', jambes: 'assis', pres: 'genoux' }, { objet: 'accoudoir', x: 67, y: 95, s: .5 }] },
-      C: { plan: [{ objet: 'porte', x: 48, y: 128, s: 1.2 }, { qui: 'moi', x: 126, y: 98, s: .38, jambes: 'marche', pres: 'marche', regard: -1 }] },
+      C: { plan: [{ objet: 'porte', x: 50, y: 129, s: 1.32 }, { qui: 'moi', x: 132, y: 106, s: .34, jambes: 'marche', pres: 'marche', regard: -1 }] },
       D: avecBulle({ x: 46, air: 'crie', pres: 'crie' }, { taille: 16.5, max: 200, x: 134, y: 14, crie: true })
     },
     suites: {
@@ -193,7 +193,15 @@
   const image = (decor, alt, plan, bulles) => ({ decor, alt, plan, bulles });
   /* Deux personnes qui se serrent dans les bras. */
   const enlace = (decor, qui, alt) => image(decor, alt, [lui(qui, { x: 281, air: 'clos', penche: 3, tete: 5 }), moi({ x: 207, air: 'clos', penche: 3, tete: 5, pres: { la: [299, 226], coude: 1 } }), avec(qui, 168, 246, -8, { pouce: -1 })]);
+  /* Deux personnes face à face, puis ce qu'il y a devant elles. */
+  const duo = (decor, alt, l, m, plus = [], bulles) => image(decor, alt, [lui(l.qui, l), moi(m), ...plus], bulles);
+  /* Une vignette où je tiens quelque chose. */
+  const mini = (o, plus = []) => ({ plan: [{ qui: 'moi', x: 50, y: 196, s: .74, ...o }, ...plus] });
+  /* Une vignette où je suis en entier devant une porte : la porte (s .66,
+     y 145) est toujours plus haute que moi. */
+  const entier = (x, o) => ({ qui: 'moi', x, y: 105, s: .35, jambes: 'debout', ...o });
+  const TABLE = pose('table', 240, 296, { l: 560 });
   function ajouter(images, bulles) { Object.assign(DESSINS, images); Object.assign(BULLES, bulles); }
 
-  global.Dessins = { situation, suite, geste: monGeste, deScene, ajouter, outils: { moi, lui, geste, avecBulle, pied, pose, avec, image, enlace } };
+  global.Dessins = { situation, suite, geste: monGeste, deScene, ajouter, outils: { moi, lui, geste, avecBulle, pied, pose, avec, image, enlace, duo, mini, entier, TABLE } };
 })(window);

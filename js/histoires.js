@@ -216,11 +216,210 @@
         suite: 'Toujours. Même si la personne est gentille.',
         aide: 'Regarde la carte 1 : je ne connais pas cette personne.', regarde: [1]
       }
+    },
+
+    /* ================= TROIS CARTES, LA SUITE ================= */
+    pain: {
+      titre: 'Acheter du pain',
+      cartes: [
+        { texte: 'J’entre dans la boulangerie.' },
+        { texte: 'Je demande un pain.', dit: { moi: 'Un pain, s’il vous plaît.' } },
+        { texte: 'Je sors avec mon pain.' }
+      ],
+      fin: 'J’ai mon pain.'
+    },
+
+    coupe: {
+      titre: 'Chez le coiffeur',
+      cartes: [
+        { texte: 'La coiffeuse me met une cape.' },
+        { texte: 'Elle coupe mes cheveux.' },
+        { texte: 'Je me regarde dans le miroir.', dit: { moi: 'C’est bien !' } }
+      ],
+      fin: 'La coupe est finie.'
+    },
+
+    parapluie: {
+      titre: 'Le parapluie de Léa',
+      cartes: [
+        { texte: 'Il pleut. Je suis sous la pluie.' },
+        { texte: 'Léa arrive avec son parapluie.', dit: { lea: 'Viens !' } },
+        { texte: 'On marche ensemble, au sec.' }
+      ],
+      fin: 'Il y a de la place pour deux.'
+    },
+
+    cles: {
+      titre: 'Les clés du monsieur',
+      cartes: [
+        { texte: 'Un monsieur fait tomber ses clés.' },
+        { texte: 'Je ramasse les clés.' },
+        { texte: 'Je les lui donne. Il me dit « Merci ».', dit: { monsieur: 'Merci !' } }
+      ],
+      fin: 'Il peut rentrer chez lui.'
+    },
+
+    /* ================= QUATRE CARTES, LA SUITE ================= */
+    amis: {
+      titre: 'Des amis à la maison',
+      cartes: [
+        { texte: 'Je pose un gâteau sur la table.' },
+        { texte: 'On sonne. J’ouvre à Samir et Léa.', dit: { moi: 'Entrez !' } },
+        { texte: 'On mange le gâteau.' },
+        { texte: 'Samir et Léa repartent. Léa dit « Au revoir ».', dit: { lea: 'Au revoir !' } }
+      ],
+      fin: 'On a mangé tout le gâteau.'
+    },
+
+    cafe: {
+      titre: 'Au café',
+      cartes: [
+        { texte: 'Je m’assois à une table.' },
+        { texte: 'Je demande un chocolat.', dit: { moi: 'Un chocolat, s’il vous plaît.' } },
+        { texte: 'Le serveur m’apporte ma tasse.' },
+        { texte: 'Ma tasse est vide. Je paie.' }
+      ],
+      fin: 'Je paie avant de partir.'
+    },
+
+    dents: {
+      titre: 'Chez la dentiste',
+      cartes: [
+        { texte: 'J’attends mon tour.' },
+        { texte: 'La dentiste m’appelle.', dit: { dentiste: 'C’est à vous !' } },
+        { texte: 'Elle regarde mes dents.' },
+        { texte: 'C’est fini. Je dis « Au revoir ».', dit: { moi: 'Au revoir !' } }
+      ],
+      fin: 'La dentiste a vu toutes mes dents.'
+    },
+
+    arret: {
+      titre: 'Mon arrêt de bus',
+      cartes: [
+        { texte: 'Je monte dans le bus.' },
+        { texte: 'Je m’assois.' },
+        { texte: 'J’appuie sur le bouton rouge.' },
+        { texte: 'Le bus s’arrête. Je descends.' }
+      ],
+      fin: 'Le bouton prévient le conducteur.'
+    },
+
+    /* ================= CINQ OU SIX CARTES, LA SUITE ================= */
+    biscuits: {
+      titre: 'La boîte à biscuits',
+      cartes: [
+        { texte: 'Léa met ses crayons dans une boîte à biscuits.' },
+        { texte: 'Elle ferme la boîte.' },
+        { texte: 'Samir arrive. Il voit la boîte.', pense: { samir: 'Des biscuits !' } },
+        { texte: 'Il ouvre la boîte. Il voit les crayons.' },
+        { texte: 'Léa lui donne un vrai biscuit.' }
+      ],
+      fin: 'Samir n’avait pas vu Léa ranger les crayons.',
+      question: {
+        texte: 'Avant d’ouvrir la boîte, que croit trouver Samir ?',
+        convient: 'Des biscuits.', autre: 'Des crayons.',
+        suite: 'Samir n’a pas vu Léa ranger les crayons. Moi, je l’ai vue.',
+        aide: 'Regarde la carte 1 : Samir n’est pas là.', regarde: [1]
+      }
+    },
+
+    casque: {
+      titre: 'Léa ne répond pas',
+      cartes: [
+        { texte: 'Je vois Léa. Je lui dis « Salut ».', dit: { moi: 'Salut !' } },
+        { texte: 'Léa ne répond pas. Je pense : « Elle est fâchée. »', pense: { moi: 'Elle est fâchée.' } },
+        { texte: 'Je m’approche. Léa a un casque.' },
+        { texte: 'Léa enlève son casque. Elle me dit « Salut ».', dit: { lea: 'Salut !' } },
+        { texte: 'On écoute la musique ensemble.' }
+      ],
+      fin: 'Léa écoutait de la musique.',
+      question: {
+        texte: 'Pourquoi Léa ne répondait-elle pas ?',
+        convient: 'Elle écoutait de la musique.', autre: 'Elle était fâchée.',
+        suite: 'Avec son casque, Léa n’entendait rien.',
+        aide: 'Regarde la carte 3 : Léa a un casque sur les oreilles.', regarde: [3]
+      }
+    },
+
+    rendezvous: {
+      titre: 'Rendez-vous au parc',
+      cartes: [
+        { texte: 'Samir me dit : « On se voit au parc ? »', dit: { samir: 'On se voit au parc ?' } },
+        { texte: 'J’attends au parc. Samir n’est pas là.' },
+        { texte: 'J’appelle Samir : « Tu es où ? »', dit: { moi: 'Tu es où ?' } },
+        { texte: 'Samir répond : « Mon bus est en retard ! »', dit: { samir: 'Mon bus est en retard !' } },
+        { texte: 'Samir arrive au parc.' }
+      ],
+      fin: 'Le bus de Samir était en retard.',
+      question: {
+        texte: 'Pourquoi Samir n’est-il pas encore au parc ?',
+        convient: 'Son bus est en retard.', autre: 'Il ne veut pas me voir.',
+        suite: 'Samir est venu dès que possible.',
+        aide: 'Regarde la carte 4 : Samir dit pourquoi.', regarde: [4]
+      }
+    },
+
+    plat: {
+      titre: 'La salade et les pâtes',
+      cartes: [
+        { texte: 'Je demande des pâtes.', dit: { moi: 'Des pâtes, s’il vous plaît.' } },
+        { texte: 'Le serveur m’apporte une salade.' },
+        { texte: 'Je dis : « J’ai demandé des pâtes. »', dit: { moi: 'J’ai demandé des pâtes.' } },
+        { texte: 'Il me dit « Pardon ». Il reprend la salade.', dit: { serveur: 'Pardon !' } },
+        { texte: 'Je mange mes pâtes.' }
+      ],
+      fin: 'Le serveur s’est trompé d’assiette.',
+      question: {
+        texte: 'Est-ce que le serveur a fait exprès ?',
+        convient: 'Non.', autre: 'Oui.',
+        suite: 'Il s’est trompé d’assiette.',
+        aide: 'Regarde la carte 4 : il me dit pardon.', regarde: [4]
+      }
+    },
+
+    chemin: {
+      titre: 'Le chemin de chez Léa',
+      cartes: [
+        { texte: 'Je pars de chez moi.' },
+        { texte: 'Je ne reconnais pas la rue.' },
+        { texte: 'J’entre dans un magasin.' },
+        { texte: 'La vendeuse me dit : « C’est à droite. »', dit: { vendeuse: 'C’est à droite.' } },
+        { texte: 'Je suis devant la porte de Léa.' },
+        { texte: 'Léa m’ouvre la porte.', dit: { lea: 'Entre !' } }
+      ],
+      fin: 'La vendeuse m’a montré le chemin.',
+      question: {
+        texte: 'Pourquoi est-ce que j’entre dans le magasin ?',
+        convient: 'Pour demander mon chemin.', autre: 'Pour acheter du pain.',
+        suite: 'La vendeuse connaît la rue de Léa.',
+        aide: 'Regarde la carte 4 : la vendeuse me montre le chemin.', regarde: [4]
+      }
+    },
+
+    livre: {
+      titre: 'Le livre mouillé',
+      cartes: [
+        { texte: 'Samir me prête son livre.' },
+        { texte: 'Je pose mon verre à côté du livre.' },
+        { texte: 'Le verre tombe. Le livre est mouillé.' },
+        { texte: 'Je dis à Samir : « Pardon, il est mouillé. »', dit: { moi: 'Pardon, il est mouillé.' } },
+        { texte: 'Samir est triste. Il regarde son livre.' },
+        { texte: 'On sèche le livre ensemble.' }
+      ],
+      fin: 'Le livre est sec. Samir est toujours mon ami.',
+      question: {
+        texte: 'Pourquoi Samir est-il triste ?',
+        convient: 'Son livre est mouillé.', autre: 'Il ne m’aime plus.',
+        suite: 'Il est triste pour son livre. Il est toujours mon ami.',
+        aide: 'Regarde les cartes 5 et 6 : on sèche le livre ensemble.', regarde: [5, 6]
+      }
     }
   };
 
-  const TROIS = ['porte', 'pot', 'verre', 'chezlea'], QUATRE = ['caisse', 'triste', 'calin', 'bruit'],
-    CINQ = ['sac', 'surprise', 'montre', 'message'], SIX = ['manette', 'insiste'];
+  const TROIS = ['porte', 'pot', 'verre', 'chezlea', 'pain', 'coupe', 'parapluie', 'cles'],
+    QUATRE = ['caisse', 'triste', 'calin', 'bruit', 'amis', 'cafe', 'dents', 'arret'],
+    CINQ = ['sac', 'surprise', 'montre', 'message', 'biscuits', 'casque', 'rendezvous', 'plat'],
+    SIX = ['manette', 'insiste', 'chemin', 'livre'];
   const NIVEAUX = { 1: TROIS, 2: TROIS.concat(QUATRE), 3: QUATRE.concat(CINQ), 4: CINQ.concat(SIX) };
 
   /* « Mes histoires » : données par mes-histoires.js, jouées comme les autres.

@@ -206,6 +206,10 @@
 
   const CARTES = { porte: PORTE, pot: POT, verre: VERRE, chezlea: CHEZLEA, caisse: CAISSE, triste: TRISTE, calin: CALIN, bruit: BRUIT, sac: SAC, surprise: SURPRISE, montre: MONTRE, message: MESSAGE, manette: MANETTE, insiste: INSISTE };
 
+  /* La suite est dans dessins-histoires-2.js. */
+  Dessins.ajouterCartes = o => Object.assign(CARTES, o);
+  Object.assign(Dessins.outils, { carte, assis, SALON: { CANAPE, BRAS } });
+
   /* h : ce que rend Histoires.histoire. */
   Dessins.carte = (h, i, muet) => { const mienne = h.cartes[i].image; if (mienne) return Images.carte(mienne); const o = CARTES[h.cle][i]; return Theatre.dessiner(o, muet ? {} : h.cartes[i], Scenes.dire(o.alt)); };
 })(window);

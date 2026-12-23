@@ -9,11 +9,11 @@ Meet'On fait partie de la suite [Com'Pass](https://suite-compass.github.io/).
 ## Les trois jeux
 
 - **Scènes** : une situation, plusieurs réponses. On choisit quoi faire et on
-  voit la suite. 25 scènes, rangées en six thèmes.
+  voit la suite. 50 scènes, rangées en douze thèmes.
 - **Histoires** : remettre une histoire dans l'ordre, de trois à six cartes.
-  14 histoires.
+  28 histoires.
 - **Indices** : regarder un signe, par exemple quelqu'un qui bâille, et chercher
-  ce qu'il peut vouloir dire. Huit signes, et toujours plusieurs sens.
+  ce qu'il peut vouloir dire. Seize signes, et toujours plusieurs sens.
 
 Meet'On s'ouvre sur un menu : une carte par jeu, avec une image et une phrase, qui
 peut être lue à voix haute. Le logo Meet'On y ramène à tout moment, et le jeu en
@@ -84,9 +84,9 @@ Du HTML, du CSS et du JavaScript simples, sans construction ni bibliothèque.
 | `js/memoire.js` | ce qui est conservé |
 | `js/voix.js` | la lecture à voix haute |
 | `js/images.js` | les pictogrammes, la recherche et les photos |
-| `js/scenes.js` à `js/scenes-6.js` | **les textes des scènes**, un fichier par thème |
+| `js/scenes.js` à `js/scenes-8.js` | **les textes des scènes**, rangés par thème |
 | `js/histoires.js`, `js/indices.js` | **les textes des histoires et des signes** |
-| `js/theatre.js`, `js/decors.js` | les personnages, les bulles, les lieux et les objets |
+| `js/theatre.js`, `js/decors.js`, `js/decors-2.js` | les personnages, les bulles, les lieux et les objets |
 | `js/dessins.js`, `js/dessins-*.js` | la composition de chaque image |
 | `js/serie.js` | le déroulement commun aux jeux |
 | `js/jeu-scenes.js`, `js/jeu-histoires.js`, `js/jeu-indices.js` | les trois jeux |

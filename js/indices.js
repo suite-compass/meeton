@@ -31,7 +31,7 @@
       C: 'Il veut danser.',
       D: 'Il a froid.',
       demande: 'Vous devez partir ?',
-      zones: ['Sa montre', 'Le panneau d’outils', 'Le carton']
+      zones: ['Sa montre', 'Les peintures', 'Le carton']
     },
     baille: {
       titre: 'Bâiller',
@@ -116,6 +116,103 @@
       D: 'Elle s’en va.',
       demande: 'Vous voulez quelque chose ?',
       zones: ['Sa main tendue', 'Les étagères', 'Son tablier']
+    },
+    bras: {
+      titre: 'Croiser les bras',
+      voit: 'Samir croise les bras.',
+      qui: 'Samir',
+      regarde: 'Regarde ses bras.',
+      A: 'Il a froid.',
+      B: 'Il est fâché.',
+      C: 'Il a faim.',
+      D: 'Il veut danser.',
+      demande: 'Tu as froid ?',
+      zones: ['Ses bras croisés', 'L’arbre', 'Le banc']
+    },
+    sourcils: {
+      titre: 'Froncer les sourcils',
+      voit: 'La cliente fronce les sourcils.',
+      qui: 'la cliente',
+      regarde: 'Regarde au-dessus de ses yeux.',
+      A: 'Elle voit mal.',
+      B: 'Elle est fâchée.',
+      C: 'Elle est fatiguée.',
+      D: 'Elle veut un câlin.',
+      demande: 'Vous voulez de l’aide ?',
+      zones: ['Ses sourcils', 'Le tableau', 'La plante']
+    },
+    larmes: {
+      titre: 'Des larmes',
+      voit: 'Léa a des larmes aux yeux.',
+      qui: 'Léa',
+      regarde: 'Regarde ses joues.',
+      A: 'Elle est triste.',
+      B: 'Elle est très contente.',
+      C: 'Elle cherche son sac.',
+      D: 'Elle a faim.',
+      demande: 'Ça va, Léa ?',
+      zones: ['Ses larmes', 'La lampe', 'La fenêtre']
+    },
+    rouge: {
+      titre: 'Avoir les joues rouges',
+      voit: 'Monsieur Martin a les joues rouges.',
+      qui: 'Monsieur Martin',
+      question: 'Qu’est-ce que ça peut vouloir dire ?',
+      regarde: 'Regarde ses joues.',
+      A: 'Il a chaud.',
+      B: 'Il est gêné.',
+      C: 'Il s’ennuie.',
+      D: 'Il cherche son sac.',
+      demande: 'Vous avez chaud ?',
+      zones: ['Ses joues rouges', 'Les tasses', 'La fenêtre']
+    },
+    rire: {
+      titre: 'Rire',
+      voit: 'La coiffeuse rit.',
+      qui: 'la coiffeuse',
+      regarde: 'Regarde sa bouche.',
+      A: 'Elle pense à une blague.',
+      B: 'Elle est contente.',
+      C: 'Elle a mal aux oreilles.',
+      D: 'Elle a froid.',
+      demande: 'Qu’est-ce qui est drôle ?',
+      zones: ['Sa bouche', 'Le miroir', 'Les flacons']
+    },
+    ventre: {
+      titre: 'Une main sur le ventre',
+      voit: '{Maman} a une main sur le ventre.',
+      qui: '{Maman}',
+      regarde: 'Regarde sa main.',
+      A: '[Elle|Il] a mal au ventre.',
+      B: '[Elle|Il] a faim.',
+      C: '[Elle|Il] m’appelle.',
+      D: '[Elle|Il] veut danser.',
+      demande: 'Tu as mal au ventre ?',
+      zones: ['Sa main sur son ventre', 'Le tableau', 'La plante']
+    },
+    regard: {
+      titre: 'Regarder la porte',
+      voit: 'La dame regarde la porte.',
+      qui: 'la dame',
+      regarde: 'Regarde où vont ses yeux.',
+      A: 'Elle veut partir.',
+      B: 'Elle attend quelqu’un.',
+      C: 'Elle a froid.',
+      D: 'Elle veut plus de musique.',
+      demande: 'Vous attendez quelqu’un ?',
+      zones: ['Ses yeux', 'Le cadre', 'La plante']
+    },
+    souffle: {
+      titre: 'Souffler fort',
+      voit: 'Le vendeur souffle fort.',
+      qui: 'le vendeur',
+      regarde: 'Regarde sa bouche.',
+      A: 'Il est fatigué.',
+      B: 'Il a chaud.',
+      C: 'Il veut un câlin.',
+      D: 'Il me dit bonjour.',
+      demande: 'Vous voulez de l’aide ?',
+      zones: ['Sa bouche', 'Les étagères', 'Son tablier']
     }
   };
 

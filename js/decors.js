@@ -27,18 +27,26 @@
 
   const DECORS = {
     hall: () => fond(0, 340, '#EDE7F2') + fond(276, 64, '#CFC6D6') + fond(270, 7, '#fff') +
-      [0, 1, 2, 3, 4, 5].map(i => r(40 + i % 3 * 40, 88 + Math.floor(i / 3) * 34, 35, 28, '#C5BAD3', 3) + r(48 + i % 3 * 40, 96 + Math.floor(i / 3) * 34, 19, 4, '#EDE7F2', 2)).join('') + plante(206, 274, .8),
+      [0, 1, 2, 3, 4, 5].map(i => r(40 + i % 3 * 40, 88 + Math.floor(i / 3) * 34, 35, 28, '#C5BAD3', 3) + r(48 + i % 3 * 40, 96 + Math.floor(i / 3) * 34, 19, 4, '#EDE7F2', 2)).join('') + plante(24, 274, .8),
     cuisine, salon, magasin,
     boulangerie: () => fond(0, 340, '#FBF0E0') + fond(276, 64, '#DDC9B4') + fond(270, 7, '#fff') + r(150, 26, 300, 10, '#C99F7C', 3) + r(150, 100, 300, 9, '#C99F7C', 3) + [0, 1, 2, 3, 4, 5].map(i => `<ellipse cx="${182 + i * 47}" cy="${88}" rx="20" ry="12" fill="${i % 2 ? '#E8C08A' : '#DFAE72'}"/>`).join('') + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => r(168 + i * 31, 112, 10, 44 - i % 2 * 5, '#E8C08A', 5)).join('') + r(156, 146, 288, 22, '#D9B894', 4) +
       r(20, 40, 90, 120, '#fff', 5) + r(27, 47, 76, 106, '#CFE7F4', 3) + plante(24, 274, .75),
-    atelier: () => fond(0, 340, '#EEF0E6') + fond(276, 64, '#CDBFAE') + fond(270, 7, '#fff') + r(150, 26, 190, 96, '#E2D3BC', 5) + r(176, 44, 8, 52, '#A98C6E', 3) + r(166, 42, 28, 12, '#93A0B4', 3) + r(220, 44, 6, 54, '#93A0B4', 3) + r(214, 80, 18, 24, '#E0A08A', 4) + r(258, 46, 58, 8, '#A98C6E', 3) + '<path d="M262 54H314L308 62H266Z" fill="#93A0B4"/>' + r(270, 82, 40, 8, '#93A0B4', 3) + r(24, 60, 78, 62, '#fff', 4) + r(31, 67, 64, 48, '#CFE7F4', 3),
+    atelier: () => fond(0, 340, '#EEF0E6') + fond(276, 64, '#CDBFAE') + fond(270, 7, '#fff') + r(24, 60, 78, 62, '#fff', 4) + r(31, 67, 64, 48, '#CFE7F4', 3) +
+      /* Un atelier d'arts plastiques : des peintures qui sèchent sur un fil,
+         et des pots de couleur sur une planche. */
+      '<path d="M136 24Q230 38 324 24" fill="none" stroke="#B9A48E" stroke-width="3"/>' + r(152, 30, 46, 56, '#fff', 2) + r(157, 35, 36, 46, '#CFE7F4') + c(183, 45, 6, '#F7D774') + r(157, 65, 36, 16, '#A9CDAE') +
+      r(208, 33, 46, 56, '#fff', 2) + r(213, 38, 36, 46, '#FBE9DA') + c(231, 54, 9, '#E98E9B') + c(231, 54, 3.5, '#F7D774') + r(229, 64, 4, 18, '#8DBB97') +
+      r(264, 30, 46, 56, '#fff', 2) + r(269, 35, 36, 46, '#E3DDF2') + '<path d="M270 78L282 52 292 66 298 58 305 78Z" fill="#9C86C4"/>' +
+      [166, 180, 222, 236, 278, 292].map(x => r(x, 24, 5, 11, '#D9A05E', 1)).join('') +
+      r(156, 146, 150, 8, '#C99F7C', 3) + ['#E0A08A', '#F0CB72', '#8FBF9B', '#8DB4D6'].map((f, i) => r(166 + i * 26, 126, 18, 20, '#fff', 3) + r(166 + i * 26, 132, 18, 14, f, 3)).join('') +
+      '<path d="M282 128L276 106M288 128L289 102M293 128L300 108" stroke="#A98C6E" stroke-width="3" stroke-linecap="round"/>' + r(278, 124, 20, 22, '#93A0B4', 3),
     fenetrePluie: () => fenetre('#A9BCCB', '#8FB79A') + '<g stroke="#EAF4FA" stroke-width="2.6" stroke-linecap="round" opacity=".9">' + Array.from({ length: 34 }, (_, i) => { const x = 122 + i * 43 % 238, y = 36 + i * 29 % 108; return `<path d="M${x} ${y}l-5 22"/>`; }).join('') + '</g>' + r(237, 30, 6, 142, '#fff'),
     fenetreSoleil: () => fenetre('#CFE7F4', '#B5D8B8') + c(318, 62, 16, '#FBE7A8') + r(237, 30, 6, 142, '#fff'),
-    attente: () => fond(0, 340, '#EAF2F0') + fond(276, 64, '#CFCAD6') + fond(270, 7, '#fff') + r(40, 28, 88, 66, '#fff', 4) + r(47, 35, 74, 52, '#F6D9B8', 2) + c(84, 61, 15, '#E9A98F') + r(196, 24, 80, 58, '#fff', 4) + r(203, 31, 66, 44, '#CFE4EE', 2) + trait('M213 60q12-22 23-6t24-10', 4, '#8DBFA0') + `<circle cx="372" cy="54" r="24" fill="#fff" stroke="#B9AEC9" stroke-width="5"/>` + trait('M372 40V54L382 60', 4, '#8A7F9C') + plante(456, 274, .85),
+    attente: () => fond(0, 340, '#EAF2F0') + fond(276, 64, '#CFCAD6') + fond(270, 7, '#fff') + r(28, 24, 88, 66, '#fff', 4) + r(35, 31, 74, 52, '#F6D9B8', 2) + c(72, 57, 15, '#E9A98F') + r(214, 28, 80, 58, '#fff', 4) + r(221, 35, 66, 44, '#CFE4EE', 2) + trait('M231 64q12-22 23-6t24-10', 4, '#8DBFA0') + `<circle cx="162" cy="42" r="24" fill="#fff" stroke="#B9AEC9" stroke-width="5"/>` + trait('M162 28V42L172 48', 4, '#8A7F9C') + plante(30, 274, .85),
     hopital: () => fond(0, 340, '#EDF5F6') + fond(276, 64, '#C9D5DA') + fond(270, 7, '#fff') + fond(196, 12, '#B7DAD8') + r(196, 82, 92, 192, '#fff', 4) + r(204, 90, 76, 184, '#9FC9CC', 2) + r(218, 104, 48, 50, '#DDF0F2', 3) + r(188, 34, 108, 34, '#5FA6A8', 5) + '<text x="242" y="57" font-size="17" font-weight="700" font-family="Segoe UI,system-ui,sans-serif" fill="#fff" text-anchor="middle">HÔPITAL</text>' + r(26, 60, 56, 76, '#fff', 4) + r(33, 67, 42, 62, '#D7EBDD', 2) + plante(456, 274, .85),
     dansLeBus: () => fond(0, 340, '#E9EEF2') + fond(20, 128, '#C9DFEB') + '<path d="M-300 148V112C-200 96-120 118-20 104S160 118 260 100 460 116 780 98V148Z" fill="#B5D8B8"/>' + [-250, -130, -10, 110, 230, 350, 470, 590, 710].map(x => r(x, 14, 12, 140, '#F7FAFC')).join('') + fond(14, 8, '#F7FAFC') + fond(146, 10, '#F7FAFC') + fond(290, 50, '#B9BFCC') + fond(286, 5, '#A3ABBB') +
       r(78, 0, 8, 292, '#F4C24A', 3) + r(-300, 26, 1080, 6, '#F4C24A'),
-    palier: () => fond(0, 340, '#F2E6D8') + fond(276, 64, '#C8B8A8') + fond(270, 7, '#fff') + r(28, 60, 76, 58, '#fff', 4) + r(35, 67, 62, 44, '#C6DDE9', 2) + '<path d="M35 111L58 84 76 100 84 92 97 111Z" fill="#A9CDAE"/>' + plante(456, 274, .9),
+    palier: () => fond(0, 340, '#F2E6D8') + fond(276, 64, '#C8B8A8') + fond(270, 7, '#fff') + r(28, 60, 76, 58, '#fff', 4) + r(35, 67, 62, 44, '#C6DDE9', 2) + '<path d="M35 111L58 84 76 100 84 92 97 111Z" fill="#A9CDAE"/>' + plante(28, 274, .9),
     parc: () => fond(0, 340, '#DCEFF7') + c(404, 54, 24, '#FBEFC9') + '<path d="M-300 226C-160 176-60 176 60 214S300 166 420 206 640 190 780 220V340H-300Z" fill="#C4E1C2"/><path d="M-300 262C-100 238 120 250 260 244S600 240 780 258V340H-300Z" fill="#AED3AC"/>' + arbre(44, 254, 1.25) + arbre(452, 246, 1),
     piece: () => fond(0, 340, '#E9EAF6') + fond(276, 64, '#CFC3BA') + fond(270, 7, '#fff') + r(118, 84, 92, 190, '#fff', 4) + r(126, 92, 76, 182, '#A9B7D6', 2) + '<path d="M126 274L150 236H202V274Z" fill="#BFC9E2"/>' + r(238, 48, 74, 58, '#fff', 4) + r(245, 55, 60, 44, '#F3D9B4', 2) + c(275, 77, 13, '#E9A98F'),
     trottoir: () => fond(0, 340, '#DDEEF8') + r(G, 20, 420, 250, '#F3DCCB') + r(120, 44, 150, 226, '#DDE3F2') + r(270, 8, 510, 262, '#F7E8CE') +
@@ -113,8 +121,6 @@
     panneauLait: o => trait('M-46-60V-34M46-60V-34', 3) + boite(-70, -34, 140, 72, '#FFF8E8', 8) + (o.vide ? trait('M-44-10H20M-44 10H4', 5, '#C9B59E') : '<g transform="translate(-32 8) scale(.9)">' + OBJETS.lait() + '</g>') + trait('M24 2H50M40-9L51 2 40 13', 4.5, '#7D2590'),
     casserole: () => boite(-30, -30, 60, 31, '#7F8AA3', 5) + trait('M30-20H54', 8) + trait('M31-20H53', 4, '#4A4263') + boite(-34, -34, 68, 7, '#A7B0C4', 3, 2.4),
     fumee: () => '<g fill="#8F93A6" opacity=".78"><circle cx="0" cy="-10" r="15"/><circle cx="-14" cy="-32" r="18"/><circle cx="12" cy="-44" r="20"/><circle cx="-8" cy="-68" r="22"/><circle cx="18" cy="-82" r="17"/></g>',
-    etagere: () => boite(-52, -92, 12, 92, BOIS2, 3) + boite(40, -92, 12, 92, BOIS2, 3) + boite(-52, -14, 104, 13, BOIS, 3) + `<circle cx="82" cy="-5" r="4" fill="#A7B0C4" stroke="${T}" stroke-width="2"/><circle cx="98" cy="-4" r="4" fill="#A7B0C4" stroke="${T}" stroke-width="2"/>`,
-    planche: () => boite(-52, -6, 104, 13, BOIS, 3),
     /* ---- thème 4 ---- */
     train: () => plein('M-36 9V-15H-6V-25H20C28-25 31-18 34-9L38 9Z', '#8B6FD0', 2.8) + boite(-30, -9, 9, 9, '#DDF0F8', 2, 2) + boite(-16, -9, 9, 9, '#DDF0F8', 2, 2) + boite(2, -18, 17, 14, '#DDF0F8', 2, 2) + [-24, 0, 24].map(x => `<circle cx="${x}" cy="12" r="6" fill="#D9D3E8" stroke="${T}" stroke-width="2.6"/>`).join(''),
     bulleTrain: () => BULLE + '<g transform="translate(0 -2)">' + OBJETS.train() + '</g>',

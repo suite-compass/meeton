@@ -1,6 +1,7 @@
 /* scenes.js — LES TEXTES DU JEU SCÈNES, thème 1. C'est ici qu'on corrige une
    phrase. Les autres thèmes s'écrivent de la même façon, dans scenes-2.js,
-   scenes-3.js… jusqu'à scenes-6.js.
+   scenes-3.js… jusqu'à scenes-6.js ; puis scenes-7.js (thèmes 7, 8 et 9) et
+   scenes-8.js (thèmes 10, 11 et 12).
 
    Julien : change seulement ce qui se trouve entre les apostrophes simples
    '…', enregistre, puis recharge la page. Dans une phrase, l'apostrophe est
@@ -32,7 +33,13 @@
     { id: 3, nom: 'Demander, attendre', scenes: [9, 10, 11, 12] },
     { id: 4, nom: 'Parler ensemble', scenes: [13, 14, 15, 16, 25] },
     { id: 5, nom: 'Quand ça se passe mal', scenes: [17, 18, 19, 20] },
-    { id: 6, nom: 'Messages et téléphone', scenes: [21, 22, 23, 24] }
+    { id: 6, nom: 'Messages et téléphone', scenes: [21, 22, 23, 24] },
+    { id: 7, nom: 'Au magasin, au café', scenes: [26, 27, 28, 29] },
+    { id: 8, nom: 'Coiffeur, dentiste, docteur', scenes: [30, 31, 32, 33] },
+    { id: 9, nom: 'Des amis à la maison', scenes: [34, 35, 36, 37] },
+    { id: 10, nom: 'À la maison', scenes: [38, 39, 40, 41] },
+    { id: 11, nom: 'Dans la rue, dans le bus', scenes: [42, 43, 44, 45] },
+    { id: 12, nom: 'À l’atelier, au jeu', scenes: [46, 47, 48, 49, 50] }
   ];
 
   const SCENES = {
@@ -175,7 +182,8 @@
   const NOMS = {
     moi: 'Je', proche: '{Maman}', samir: 'Samir', lea: 'Léa', diallo: 'Madame Diallo', martin: 'Monsieur Martin',
     docteur: 'Le docteur', dame: 'La dame', monsieur: 'Le monsieur', vendeuse: 'La vendeuse', vendeur: 'Le vendeur',
-    inconnue: 'La personne', telephone: 'Le message', quelquun: 'Quelqu’un', soignante: 'La personne qui travaille ici', cliente: 'La cliente', client: 'Le voisin'
+    inconnue: 'La personne', telephone: 'Le message', quelquun: 'Quelqu’un', soignante: 'La personne qui travaille ici', cliente: 'La cliente', client: 'Le voisin',
+    coiffeuse: 'La coiffeuse', dentiste: 'La dentiste', serveur: 'Le serveur'
   };
 
   /* La page « Les personnages ». */
@@ -185,11 +193,14 @@
     { qui: 'samir', nom: 'Samir', lien: 'Un ami.', distance: 'On demande avant un câlin.' },
     { qui: 'lea', nom: 'Léa', lien: 'Une amie.', distance: 'On demande avant un câlin.' },
     { qui: 'diallo', nom: 'Madame Diallo', lien: 'Ma voisine. Je la connais.', distance: 'On se salue.' },
-    { qui: 'martin', nom: 'Monsieur Martin', lien: 'Il m’explique un travail. Je le connais.', distance: 'On se salue.' },
+    { qui: 'martin', nom: 'Monsieur Martin', lien: 'Il m’aide à l’atelier. Je le connais.', distance: 'On se salue.' },
     { qui: 'docteur', nom: 'Le docteur', lien: 'Il me soigne. C’est son métier.', distance: 'On se salue, on demande.' },
     { qui: 'soignante', nom: 'Une personne à l’hôpital', lien: 'Je ne la connais pas. C’est son métier.', distance: 'On se salue, on demande.' },
     { qui: 'vendeuse', nom: 'La vendeuse', lien: 'C’est son métier.', distance: 'On se salue, on demande.' },
     { qui: 'vendeur', nom: 'Le vendeur', lien: 'C’est son métier.', distance: 'On se salue, on demande.' },
+    { qui: 'coiffeuse', nom: 'La coiffeuse', lien: 'C’est son métier.', distance: 'On se salue, on demande.' },
+    { qui: 'dentiste', nom: 'La dentiste', lien: 'Elle soigne mes dents. C’est son métier.', distance: 'On se salue, on demande.' },
+    { qui: 'serveur', nom: 'Le serveur', lien: 'C’est son métier.', distance: 'On se salue, on demande.' },
     { qui: 'dame', nom: 'Une dame', lien: 'Je ne la connais pas.', distance: 'On peut saluer, ou non.' },
     { qui: 'monsieur', nom: 'Un monsieur', lien: 'Je ne le connais pas.', distance: 'On peut saluer, ou non.' }
   ];
