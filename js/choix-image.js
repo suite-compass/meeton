@@ -20,7 +20,7 @@
     const [id, quoi, cle] = Array.isArray(c.d) ? c.d : [];
     if (!Number.isInteger(id) || !Scenes.SCENES[id]) return null;
     if (quoi === 'situation') return { d: [id, quoi] };
-    return ['geste', 'suite'].includes(quoi) && ['A', 'B', 'C', 'D'].includes(cle) ? { d: [id, quoi, cle] } : null;
+    return ['geste', 'suite'].includes(quoi) && Object.keys(Scenes.SCENES[id].reponses).includes(cle) ? { d: [id, quoi, cle] } : null;
   }
 
   const net = t => t.replace(/\u00a0/g, ' ');

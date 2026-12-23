@@ -137,7 +137,7 @@
       demande: image('cafe', 'Je parle à Monsieur Martin. Il me regarde.', [lui('martin'), pose('rouge', 358, 340, { retourne: true }), moi({ air: 'parle' })])
     },
     rire: {
-      sens: ['blague', 'heureux', 'oreille', 'froid'], qui: 'coiffeuse',
+      sens: ['heureux', 'blague', 'oreille', 'froid'], qui: 'coiffeuse',
       vu: image('coiffeur', 'Chez le coiffeur. La coiffeuse a la bouche grande ouverte, les coins vers le haut.', [{ qui: 'coiffeuse', x: 236, y: 372, s: 1.22, air: 'ravi', tete: -4 }]),
       zones: [[186, 124, 112, 88], [328, 22, 116, 140], [20, 146, 116, 84]],
       demande: image('coiffeur', 'Je parle à la coiffeuse. Elle me regarde et sourit.', [lui('coiffeuse', { air: 'content' }), moi({ air: 'parle' })])
@@ -168,7 +168,7 @@
   Dessins.zones = s => SIGNES[s.id].zones;
   Dessins.sens = (s, cle) => {
     const d = SIGNES[s.id], qui = d.qui, v = SENS[d.sens['ABCD'.indexOf(cle)]](qui);
-    const place = v.pense ? { x: 148, y: 26, max: 60, taille: 22 } : { x: 142, y: 20, max: 92, taille: v.dit === 'Bonjour !' ? 17 : 27, cote: true };
+    const place = v.pense ? { x: 148, y: 26, max: 60, taille: v.pense.length > 3 ? 16 : 22 } : { x: 142, y: 20, max: 92, taille: v.dit === 'Bonjour !' ? 17 : 27, cote: true };
     return Theatre.vignette({ ...v, bulles: { [qui]: place } }, { dit: v.dit && { [qui]: v.dit }, pense: v.pense && { [qui]: v.pense } });
   };
 })();

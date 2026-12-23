@@ -1,7 +1,7 @@
 /* scenes.js — LES TEXTES DU JEU SCÈNES, thème 1. C'est ici qu'on corrige une
    phrase. Les autres thèmes s'écrivent de la même façon, dans scenes-2.js,
    scenes-3.js… jusqu'à scenes-6.js ; puis scenes-7.js (thèmes 7, 8 et 9) et
-   scenes-8.js (thèmes 10, 11 et 12).
+   scenes-8.js (thèmes 10, 11 et 12). Les scènes de base sont dans scenes-9.js.
 
    Julien : change seulement ce qui se trouve entre les apostrophes simples
    '…', enregistre, puis recharge la page. Dans une phrase, l'apostrophe est
@@ -29,18 +29,37 @@
 
   const THEMES = [
     { id: 1, nom: 'Dire bonjour, dire au revoir', scenes: [1, 2, 3, 4] },
-    { id: 2, nom: 'Mon corps, ma bulle', scenes: [5, 6, 7, 8] },
-    { id: 3, nom: 'Demander, attendre', scenes: [9, 10, 11, 12] },
-    { id: 4, nom: 'Parler ensemble', scenes: [13, 14, 15, 16, 25] },
-    { id: 5, nom: 'Quand ça se passe mal', scenes: [17, 18, 19, 20] },
-    { id: 6, nom: 'Messages et téléphone', scenes: [21, 22, 23, 24] },
-    { id: 7, nom: 'Au magasin, au café', scenes: [26, 27, 28, 29] },
+    { id: 2, nom: 'Mon corps, ma bulle', scenes: [54, 5, 6, 7, 8] },
+    { id: 3, nom: 'Demander, attendre', scenes: [56, 9, 10, 11, 12] },
+    { id: 4, nom: 'Parler ensemble', scenes: [51, 52, 53, 55, 13, 14, 15, 16, 25] },
+    { id: 5, nom: 'Quand ça se passe mal', scenes: [57, 58, 17, 18, 19, 20] },
+    { id: 6, nom: 'Messages et téléphone', scenes: [59, 60, 21, 22, 23, 24] },
+    { id: 7, nom: 'Au magasin, au café', scenes: [61, 26, 27, 28, 29] },
     { id: 8, nom: 'Coiffeur, dentiste, docteur', scenes: [30, 31, 32, 33] },
-    { id: 9, nom: 'Des amis à la maison', scenes: [34, 35, 36, 37] },
-    { id: 10, nom: 'À la maison', scenes: [38, 39, 40, 41] },
+    { id: 9, nom: 'Des amis à la maison', scenes: [62, 34, 35, 36, 37] },
+    { id: 10, nom: 'À la maison', scenes: [63, 38, 39, 40, 41] },
     { id: 11, nom: 'Dans la rue, dans le bus', scenes: [42, 43, 44, 45] },
     { id: 12, nom: 'À l’atelier, au jeu', scenes: [46, 47, 48, 49, 50] }
   ];
+
+  /* À partir de quel niveau une scène est proposée : du plus concret au plus
+     abstrait, et pas seulement l'aide donnée. Pour changer une scène de
+     niveau, déplacer son numéro.
+       1  tout se voit sur l'image
+       2  il faut penser à ce que l'autre ne sait pas, ou attendre
+       3  il faut deviner : ce que l'autre ressent, ce qui est privé, la suite
+       4  les mots ne disent pas tout : une expression, un cadeau, un accord
+     Exceptions : 8 et 22 (sécurité) arrivent plus tôt ; 42 complète son thème.
+     Les scènes de base s'arrêtent au niveau 2 : ensuite, elles sont trop simples. */
+  const DEGRES = {
+    1: [1, 2, 3, 5, 8, 9, 11, 17, 24, 28, 29, 30, 31, 32, 34, 35, 38, 39, 42, 44, 45, 47, 48, 50],
+    2: [4, 6, 10, 12, 16, 22, 26, 27, 33, 37, 43, 46, 49],
+    3: [7, 13, 18, 19, 21, 25, 36, 40, 41],
+    4: [14, 15, 20, 23]
+  };
+  const BASES = [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63];
+  const degre = id => Number(Object.keys(DEGRES).find(d => DEGRES[d].includes(id))) || 1;
+  const auNiveau = (id, n) => persos.has(id) || (degre(id) <= n && !(n > 2 && BASES.includes(id)));
 
   const SCENES = {
 
@@ -261,15 +280,17 @@
      a changé. Les quatre réponses, elles, ne changent pas. */
   function situation(id, si) {
     if (persos.has(id)) return personnelle(persos.get(id));
+    /* Une scène de base n'a pas de « Et si… ? », ni de réponse B. */
+    si = !!si && !!SCENES[id].si;
     const s = SCENES[id], v = si ? s.si : s, convient = si ? s.si.convient : 'AB';
     const reponses = {};
-    for (const c of 'ABCD') {
+    for (const c in s.reponses) {
       const base = s.reponses[c], suite = (si && s.si.suites[c]) || base;
       reponses[c] = { cle: c, texte: dire(base.texte), suite: dire(suite.suite), dit: direTout(suite.dit), pense: direTout(suite.pense), convient: convient.includes(c) };
     }
     return {
       id, si: !!si, titre: dire(si ? s.si.bouton : s.titre), cette: si ? dire(s.si.cette) : '',
-      texte: dire(v.texte), dit: direTout(v.dit), pense: direTout(v.pense), indice: dire(v.indice), reponses, bouton: dire(s.si.bouton)
+      texte: dire(v.texte), dit: direTout(v.dit), pense: direTout(v.pense), indice: dire(v.indice), reponses, bouton: s.si ? dire(s.si.bouton) : ''
     };
   }
 
@@ -281,6 +302,9 @@
         .concat(persos.size ? { id: 'mes', nom: 'Mes scènes', scenes: [...persos.keys()] } : []);
     },
     definirPersos: l => { persos = new Map(l.map(s => [s.id, s])); }, persos: () => [...persos.keys()],
+    /* Les scènes d'un thème à un niveau. Celles que chacun a écrites y sont
+       toujours toutes. */
+    duNiveau: (theme, n) => theme.scenes.filter(id => auNiveau(id, n)), degre,
     existe: id => persos.has(id) || !!SCENES[id],
     SCENES, TROUPE, PERSONNES, situation, dire, nommer, espaces, nom: qui => dire(NOMS[qui])
   };

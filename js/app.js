@@ -78,7 +78,7 @@
 
   function listerSignes(zone) {
     const grille = el('div', 'grille-scenes');
-    Indices.LISTE.forEach(id => {
+    Indices.duNiveau(Reglages.choix.niveaux.indices).forEach(id => {
       const s = Indices.signe(id), carte = el('button', 'carte-scene');
       carte.type = 'button';
       carte.append(Dessins.signe(s), el('span', '', s.titre));
@@ -86,7 +86,7 @@
       carte.addEventListener('click', () => { $('panneau-themes').close(); instance.nouvelle({ depuis: id }); });
       grille.append(carte);
     });
-    zone.append(el('p', 'aide', 'Commencer par un signe :'), grille);
+    zone.append(el('p', 'aide', 'Les signes du niveau ' + Reglages.choix.niveaux.indices + ' :'), grille);
   }
 
   function listerHistoires(zone) {
@@ -138,19 +138,21 @@
   }
 
   function listerThemes(zone) {
-    const themes = Reglages.themes();
+    const themes = Reglages.themes(), n = Reglages.choix.niveaux.scenes;
+    zone.append(el('p', 'aide', 'Les scènes du niveau ' + n + '. Il y en a d’autres aux autres niveaux.'));
     /* « Mes scènes » d'abord, comme « Mes histoires ». */
     themes.filter(t => t.id === 'mes').concat(themes.filter(t => t.id !== 'mes')).forEach(t => {
       const b = el('button', 'ligne-niveau'), textes = el('span', 'textes'), grille = el('div', 'grille-scenes');
+      const liste = Scenes.duNiveau(t, n);
       b.type = 'button';
       b.setAttribute('aria-pressed', t.id === Reglages.choix.theme);
-      textes.append(el('strong', '', t.nom), el('small', '', t.scenes.length + (t.scenes.length > 1 ? ' scènes' : ' scène')));
+      textes.append(el('strong', '', t.nom), el('small', '', liste.length + (liste.length > 1 ? ' scènes' : ' scène')));
       b.append(textes);
       b.addEventListener('click', () => { $('panneau-themes').close(); changer(c => { c.theme = t.id; }); });
       /* Les images ne sont dessinées que si on ouvre la liste. */
       const scenes = el('details', 'scenes');
       scenes.open = t.id === Reglages.choix.theme;
-      const remplir = () => { if (scenes.open && !grille.firstChild) t.scenes.forEach(id => {
+      const remplir = () => { if (scenes.open && !grille.firstChild) liste.forEach(id => {
         const s = Scenes.situation(id, false), carte = el('button', 'carte-scene');
         carte.type = 'button';
         carte.append(Dessins.situation(s), el('span', '', s.titre));

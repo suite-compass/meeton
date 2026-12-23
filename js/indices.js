@@ -171,8 +171,8 @@
       voit: 'La coiffeuse rit.',
       qui: 'la coiffeuse',
       regarde: 'Regarde sa bouche.',
-      A: 'Elle pense à une blague.',
-      B: 'Elle est contente.',
+      A: 'Elle est contente.',
+      B: 'Elle pense à une blague.',
       C: 'Elle a mal aux oreilles.',
       D: 'Elle a froid.',
       demande: 'Qu’est-ce qui est drôle ?',
@@ -237,5 +237,17 @@
     };
   }
 
-  global.Indices = { SIGNES, MOTS, LISTE: Object.keys(SIGNES), signe };
+  /* À partir de quel niveau un signe est proposé : du plus concret au plus
+     abstrait. 1 : le geste montre la chose (il se bouche les oreilles : le
+     bruit). 2 : ce que le corps ressent, ou l'effet de ce que je fais.
+     3 : une intention, ou un visage qui peut tromper. */
+  const DEGRES = {
+    1: ['baille', 'oreilles', 'main', 'doigt', 'tendue', 'larmes', 'rire', 'ventre'],
+    2: ['recule', 'tete', 'rouge', 'souffle'],
+    3: ['montre', 'regard', 'bras', 'sourcils']
+  };
+  const degre = id => Number(Object.keys(DEGRES).find(d => DEGRES[d].includes(id))) || 1;
+  const LISTE = Object.keys(SIGNES);
+
+  global.Indices = { SIGNES, MOTS, LISTE, signe, degre, duNiveau: n => LISTE.filter(id => degre(id) <= n) };
 })(window);

@@ -69,7 +69,7 @@
   const S7 = {
     situation: image('salon', 'Léa est triste, une larme sur la joue. Je suis devant elle.', [...triste(), moi({ air: 'inquiet' })]),
     gestes: {
-      A: avecBulle({ air: 'parle' }, { taille: 21 }),
+      A: avecBulle({ air: 'parle' }, { taille: 20, max: 84 }),
       B: { plan: [pose('canape', 100, 92, { s: .56 }), { qui: 'moi', x: 74, y: 100, s: .4, jambes: 'assis', pres: 'genoux', air: 'content' }, pose('silhouette', 132, 100, { s: .4, retourne: true })] },
       C: geste({ x: 76, air: 'clos', penche: 8, pres: 'enlace', loin: 'enlace' }),
       D: avecBulle({ air: 'fache' }, { taille: 21 })

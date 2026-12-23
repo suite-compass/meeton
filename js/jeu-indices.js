@@ -41,9 +41,9 @@
     /* ---- La série ---- */
     function tirer(derniers, { depuis, premiere }) {
       niveau = Reglages.choix.niveaux.indices;
-      const n = Math.min(Number(Reglages.valeurs.longueur), Indices.LISTE.length);
-      if (premiere) return Indices.LISTE.slice(0, n);
-      const l = melanger(Indices.LISTE).sort((a, b) => derniers.lastIndexOf(a) - derniers.lastIndexOf(b));
+      const signes = Indices.duNiveau(niveau), n = Math.min(Number(Reglages.valeurs.longueur), signes.length);
+      if (premiere) return signes.slice(0, n);
+      const l = melanger(signes).sort((a, b) => derniers.lastIndexOf(a) - derniers.lastIndexOf(b));
       return (depuis ? [depuis].concat(l.filter(x => x !== depuis)) : l).slice(0, n);
     }
 
@@ -300,6 +300,6 @@
   Jeux.indices = {
     nom: 'Indices', description: 'Chercher ce qu’un signe peut vouloir dire.', creer,
     image: () => Dessins.signe(Indices.signe('baille')),
-    niveaux: ['On regarde d’abord, puis on choisit entre 2 réponses.', '3 réponses, avec une aide pour regarder.', '4 réponses. Deux sont possibles.', 'Le signe n’est plus décrit. Ensuite, on le touche sur l’image.']
+    niveaux: ['Des signes simples. On regarde d’abord, puis on choisit entre 2 réponses.', 'D’autres signes. 3 réponses, avec une aide pour regarder.', 'Tous les signes. 4 réponses. Deux sont possibles.', 'Le signe n’est plus décrit. Ensuite, on le touche sur l’image.']
   };
 })(window);

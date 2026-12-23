@@ -75,10 +75,12 @@
     function tirer(derniers, { depuis, premiere }) {
       const theme = Scenes.THEMES.find(t => t.id === Reglages.choix.theme) || Reglages.themes()[0];
       niveau = Reglages.choix.niveaux.scenes;
-      const n = Math.min(Number(Reglages.valeurs.longueur), theme.scenes.length);
-      if (premiere) return theme.scenes.slice(0, n);
-      /* D'abord ce qu'on n'a pas vu depuis le plus longtemps. */
-      const l = melanger(theme.scenes).sort((a, b) => derniers.lastIndexOf(a) - derniers.lastIndexOf(b));
+      /* Le niveau choisit l'aide, et aussi les scènes : voir DEGRES. */
+      const scenes = Scenes.duNiveau(theme, niveau), n = Math.min(Number(Reglages.valeurs.longueur), scenes.length);
+      if (premiere) return scenes.slice(0, n);
+      /* D'abord ce qu'on n'a pas vu depuis le plus longtemps, puis ce qui
+         commence à ce niveau. */
+      const l = melanger(scenes).sort((a, b) => derniers.lastIndexOf(a) - derniers.lastIndexOf(b) || Scenes.degre(b) - Scenes.degre(a));
       if (!depuis) return l.slice(0, n);
       return [depuis].concat(l.filter(x => x !== depuis)).slice(0, n);
     }
@@ -295,6 +297,6 @@
       const { moi, lui } = Dessins.outils;
       return Theatre.dessiner({ decor: 'bus', plan: [lui('dame'), moi({})], style: { taille: 36 } }, { pense: { moi: '?' } });
     },
-    niveaux: ['On regarde d’abord, puis on choisit entre 2 réponses.', '3 réponses, avec un indice.', '4 réponses.', '4 réponses, puis une chose change.']
+    niveaux: ['Des scènes simples. On regarde d’abord, puis on choisit entre 2 réponses.', 'D’autres scènes. 3 réponses, avec un indice.', 'Deviner ce que l’autre ressent. 4 réponses.', 'Toutes les scènes, même les plus difficiles. 4 réponses, puis une chose change.']
   };
 })(window);

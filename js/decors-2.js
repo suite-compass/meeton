@@ -17,6 +17,10 @@
   const fiole = (x, f) => r(x, 176, 12, 22, f, 3) + r(x + 3, 169, 6, 8, '#fff', 2);
 
   const DECORS = {
+    /* Un long couloir : le bout est loin, au milieu de l'image. */
+    longCouloir: () => fond(0, 340, '#F6F2EA') + '<path d="M-300 493V-110L250 92V212Z" fill="#E9E1D3"/><path d="M780 545V-212L350 92V212Z" fill="#E9E1D3"/>' + r(250, 92, 100, 120, '#DCD2C2') +
+      '<path d="M250 212H350L780 545H-300V493Z" fill="#CDBBA8"/><path d="M272 212H328L420 340H180Z" fill="#BFA98F"/>' + r(284, 128, 32, 84, '#B9D3DF', 2) +
+      '<path d="M196 100L228 110V223L196 240Z" fill="#A9C4B4"/><path d="M376 100L412 78V270L376 233Z" fill="#A9C4B4"/><path d="M250 92L240 70H362L350 92Z" fill="#fff" opacity=".8"/>',
     coiffeur: () => piece('#F7EAF0', '#D8C6CC') +
       [40, 300].map(x => r(x, 22, 140, 140, '#fff', 14) + r(x + 9, 31, 122, 122, '#DCEDF5', 9) + `<path d="M${x + 24} 120l54-74M${x + 48} 132l44-60" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`).join('') +
       r(20, 198, 440, 10, '#C99F7C', 3) + [44, 64, 84, 150, 322, 396, 416].map((x, i) => fiole(x, TEINTES[i % 5])).join('') + plante(238, 198, .55),
@@ -110,6 +114,10 @@
     parapluieOuvert: () => trait('M0-84V96C0 110 18 110 18 96', 7) + trait('M0-84V96C0 110 18 110 18 96', 2.8, '#C99F7C') + plein('M-118-16C-108-104 108-104 118-16 98-32 78-32 60-16 40-32 18-32 0-16-18-32-40-32-60-16-78-32-98-32-118-16Z', '#4FA39A') + trait('M0-82C-34-62-54-42-60-16M0-82C34-62 54-42 60-16M0-82V-16', 2.4, '#357B74'),
     pluie: () => '<g stroke="#7FB3D3" stroke-width="3.200" stroke-linecap="round">' + Array.from({ length: 46 }, (_, i) => { const x = -60 + i * 97 % 600, y = i * 61 % 330; return `<path d="M${x} ${y}l-6 22"/>`; }).join('') + '</g>',
     /* ---- l'atelier d'arts plastiques, les jeux ---- */
+    bouteille: () => boite(-7, -76, 14, 12, '#5C9CCB', 3, 2.6) + plein('M-7-64H7V-58Q18-52 18-42V-6Q18 0 12 0H-12Q-18 0-18-6V-42Q-18-52-7-58Z', '#DDF1FA', 2.8) + '<path d="M-15-38H15V-7Q15-3 11-3H-11Q-15-3-15-7Z" fill="#A6D8EF"/>' + r(-16, -32, 32, 14, '#fff'),
+    dessinDechire: () => { const m = (d, dedans, plus) => `<g transform="${plus}">` + plein(d, '#fff') + dedans + '</g>';
+      return m('M-60-28H-10L-17-14-6-2-16 12-8 26H-60Z', c(-42, -13, 8, '#F7D774') + r(-57, 9, 38, 14, '#8FBF9B'), '') + m('M4-28H52V26H2L10 12-2-2 9-14Z', '<path d="M16 22V4L30-10 44 4V22Z" fill="#E98E7E"/>', 'translate(14 2) rotate(10)'); },
+    zzz: () => [[0, 0, 30], [22, -26, 24], [40, -46, 18]].map(([x, y, t]) => `<text x="${x}" y="${y}" font-size="${t}" font-weight="800" font-family="Segoe UI,system-ui,sans-serif" fill="#8B6FA8">z</text>`).join(''),
     colle: o => `<g transform="rotate(${o.a || 0})">` + plein('M-5-22L-2-37H2L5-22Z', '#E98E5E', 2.6) + plein('M-15-8Q-15-21-6-23H6Q15-21 15-8V28Q15 32 11 32H-11Q-15 32-15 28Z', '#fff', 2.8) + boite(-15, -5, 30, 25, '#6FA8D6', 1, 2.4) + place(0, 8, .9, plein('M0-10C7 0 6 8 0 8S-7 0 0-10Z', '#fff', 1.8)) + '</g>',
     papier: o => { const l = o.l || 40, h = o.h || 28; return boite(-l, -h, l * 2, h * 2, o.f || '#F3A79B', 2, 2.8); },
     papierDechire: () => plein('M-62-20L-10-24-16-12-6-4-16 6-8 18-60 22Z', '#F3A79B') + '<g transform="translate(12 4) rotate(12)">' + plein('M4-22L52-20 50 20 2 20 10 8-2-2 8-10Z', '#F3A79B') + '</g>',

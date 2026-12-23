@@ -9,7 +9,7 @@ Meet'On fait partie de la suite [Com'Pass](https://suite-compass.github.io/).
 ## Les trois jeux
 
 - **Scènes** : une situation, plusieurs réponses. On choisit quoi faire et on
-  voit la suite. 50 scènes, rangées en douze thèmes.
+  voit la suite. 63 scènes, rangées en douze thèmes.
 - **Histoires** : remettre une histoire dans l'ordre, de trois à six cartes.
   28 histoires.
 - **Indices** : regarder un signe, par exemple quelqu'un qui bâille, et chercher
@@ -32,6 +32,11 @@ essayer autre chose, et l'aide arrive au deuxième essai.
 
 **Avec modèle**, **Avec aide**, **Sans aide** et **Difficile**. Chaque jeu garde
 son propre niveau. L'application ne propose jamais d'en changer.
+
+Dans **Scènes** et **Indices**, le niveau change l'aide, et aussi ce qu'on joue.
+On va du plus concret au plus abstrait. Au niveau 1, tout se voit sur l'image :
+s'approcher pour parler, attendre son tour, dire bonjour. Deviner ce que l'autre
+ressent, ou comprendre un sous-entendu, arrive aux niveaux suivants.
 
 ## Personnaliser
 
