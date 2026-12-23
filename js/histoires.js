@@ -171,11 +171,11 @@
         { texte: 'Le téléphone sonne : « J’étais à la piscine ! »', dit: { telephone: 'J’étais à la piscine !' } },
         { texte: 'J’écris : « C’était bien ? »', dit: { telephone: 'C’était bien ?' } }
       ],
-      fin: 'J’avais une idée dans la tête. Ce n’était pas la vérité.',
+      fin: 'Léa n’était pas fâchée.',
       question: {
         texte: 'Pourquoi Léa ne répondait-elle pas ?',
         convient: 'Elle était à la piscine.', autre: 'Elle était fâchée.',
-        suite: 'J’avais une idée dans la tête. Ce n’était pas la vérité.',
+        suite: 'Léa n’était pas fâchée.',
         aide: 'Regarde la carte 4 : Léa dit où elle était.', regarde: [4]
       }
     },
