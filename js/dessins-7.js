@@ -217,9 +217,11 @@
       D: image('attente', 'Le docteur regarde dans la salle d’attente. Les sièges sont vides.', [PORTE({ ouverte: true }), SIEGE, SIEGE2, pied('docteur', 320, { regard: -1, air: 'inquiet' })])
     },
     si: {
+      gestes: { C: { plan: [pose('porteMaison', 136, 145, { s: .66, ouverte: true, dedans: true }), entier(66, { jambes: 'marche', pres: 'marche' })] } },
       situation: image('attente', 'Le docteur ouvre la porte et me regarde.', [PORTE({ ouverte: true }), SIEGE, SIEGE2, attend({ air: 'content' }), pied('docteur', 344, { regard: -1, air: 'content', loin: { m: [72, -86], coude: 1, main: 'tendue' } })], { docteur: { x: 330 } }),
       suites: {
         A: image('attente', 'Je lis un livre. Le docteur attend à la porte.', [PORTE({ ouverte: true }), SIEGE, SIEGE2, attend({ tete: 6, yeux: [1, 3], loin: { la: [160, 222], coude: 1 } }), ...lit, pied('docteur', 344, { regard: -1, air: 'inquiet' })], { docteur: { x: 330 } }),
+        B: image('attente', 'Je suis debout devant mon siège. Le docteur attend à la porte et sourit.', [PORTE({ ouverte: true }), SIEGE, SIEGE2, pied('moi', 176, { air: 'content' }), pied('docteur', 344, { regard: -1, air: 'content' })], { moi: { x: 170 } }),
         C: image('cabinet', 'Je suis avec le docteur. Il me sourit.', [lui('docteur', { air: 'content' }), moi({ air: 'content' })]),
         D: image('attente', 'Le docteur est à la porte. Mon siège est vide.', [PORTE({ ouverte: true }), SIEGE, SIEGE2, pied('docteur', 330, { regard: -1, air: 'triste' })])
       }
@@ -265,7 +267,7 @@
     gestes: {
       A: { plan: [pose('parts', 100, 104, { s: 1.6 })] },
       B: avecBulle({ air: 'parle' }, { taille: 22, max: 90 }),
-      C: mini({ x: 100, air: 'gene', regard: -1, yeux: [2, 0] }, [pose('part', 152, 124, { s: 1.2 }), avec('moi', 128, 126, 0, { s: .74 })]),
+      C: mini({ x: 100, air: 'gene', regard: -1, yeux: [2, 0], pres: { la: [128, 128], coude: -1 } }, [pose('part', 152, 124, { s: 1.2 }), avec('moi', 128, 126, 0, { s: .74 })]),
       D: mini({ x: 70, air: 'ravi', loin: { la: [112, 98], coude: 1 } }, [pose('part', 142, 96, { s: 1.2 }), avec('moi', 114, 98, 0, { s: .74 })])
     },
     suites: {
@@ -304,9 +306,11 @@
       D: samir('Samir fait voler mon avion. J’ai l’air inquiet.', { air: 'ravi', loin: { la: [292, 154], coude: 1 } }, { x: 106, air: 'inquiet' }, [HAUT, pose('avion', 262, 142, { s: 1.15 }), avec('samir', 294, 154, 190, { pouce: 1 })], { moi: { x: 110 } })
     },
     si: {
+      gestes: { C: avecBulle({ x: 46, air: 'crie', pres: 'crie' }, { taille: 24, max: 90, x: 144, y: 18, crie: true }) },
       situation: samir('Mon avion est sur l’étagère. Samir me parle et le montre.', { air: 'content', loin: { la: [280, 152], coude: 1, main: 'un' } }, { air: 'neutre' }, POSE, { samir: { x: 390, y: 14, max: 150 } }),
       suites: {
         A: samir('Samir tient mon avion à deux mains. Je souris.', { air: 'content', ...tientAvion }, { air: 'content' }, [HAUT, ...AVION], { samir: { x: 350 } }),
+        C: samir('Je crie. Mon avion est sur l’étagère. Samir a peur.', { x: 376, air: 'inquiet', penche: -6, loin: 'stop' }, { air: 'crie', pres: 'crie' }, POSE, { moi: { crie: true, x: 106 } }),
         D: samir('Mon avion est sur l’étagère. Samir me regarde.', { air: 'inquiet' }, {}, POSE, { samir: { x: 390, y: 30 } })
       }
     }
@@ -343,6 +347,6 @@
 
   Dessins.ajouter({ 26: S26, 27: S27, 28: S28, 29: S29, 30: S30, 31: S31, 32: S32, 33: S33, 34: S34, 35: S35, 36: S36, 37: S37 }, {
     26: { B: 'Au revoir !' }, 27: { A: 'Un moment.', B: 'M’aider ?' }, 28: { A: 'Des pâtes !' }, 29: { B: 'C’est pris ?' }, 30: { B: 'Plus court.' },
-    31: { A: 'Trop chaud !' }, 33: { B: 'C’est long ?' }, 34: { B: 'J’arrive !' }, 35: { B: 'Qui en veut ?' }, 36: { A: 'Attention !' }, 37: { A: 'Besoin de repos.' }
+    31: { A: 'Trop chaud !' }, 33: { B: 'C’est long ?' }, '33si': { B: 'J’arrive !' }, '36si': { A: 'Oui, attention !', C: 'Non !' }, 34: { B: 'J’arrive !' }, 35: { B: 'Qui en veut ?' }, 36: { A: 'Attention !' }, 37: { A: 'Besoin de repos.' }
   });
 })();

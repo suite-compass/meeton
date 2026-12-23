@@ -28,11 +28,14 @@ Scenes.ajouter({
       indice: 'Il n’y a personne dans la salle de bain.',
       convient: 'AC',
       suites: {
-        A: { suite: 'Personne ne répond. Je peux entrer.' },
+        A: { texte: 'J’entre.',
+             suite: 'Il n’y a personne. Je me lave les mains.' },
         B: { suite: 'J’attends longtemps. Il n’y a personne.' },
-        C: { suite: 'Elle est déjà ouverte. Je peux entrer.' },
-        D: { suite: 'Il n’y a personne. {Maman} se demande qui tape.',
-             dit: { proche: 'C’est quoi, ce bruit ?' } }
+        C: { texte: 'Je regarde s’il y a quelqu’un.',
+             suite: 'Il n’y a personne. Je peux entrer.' },
+        D: { texte: 'Je crie dans le couloir.',
+             suite: '{Maman} arrive. [Elle|Il] a eu peur.',
+             dit: { proche: 'Qu’est-ce qu’il y a ?' } }
       }
     }
   },
@@ -190,7 +193,8 @@ Scenes.ajouter({
       indice: 'Il y a un magasin tout près.',
       convient: 'B',
       suites: {
-        A: { suite: 'Mon téléphone ne s’allume pas.' }
+        A: { texte: 'Je prends mon téléphone.',
+             suite: 'Il ne s’allume pas.' }
       }
     }
   },
@@ -322,7 +326,8 @@ Scenes.ajouter({
       suites: {
         A: { suite: 'Il va chercher un autre papier.',
              dit: { martin: 'J’en apporte un.' } },
-        B: { suite: 'Je cherche. Il n’y a plus de papier.' }
+        B: { texte: 'Je cherche un autre papier.',
+             suite: 'Il n’y a plus de papier.' }
       }
     }
   },
@@ -421,7 +426,10 @@ Scenes.ajouter({
       suites: {
         A: { suite: 'Samir a bien joué aussi. Il sourit.',
              dit: { moi: 'Bien joué !', samir: 'Toi aussi !' } },
-        C: { suite: 'Les cartes tombent. Samir ne veut plus jouer.' }
+        C: { suite: 'Les cartes tombent. Samir ne veut plus jouer.' },
+        D: { texte: 'Je dis : « Tu es nul. »',
+             suite: 'Samir est triste. Je peux gagner. Mais je n’insulte pas.',
+             dit: { moi: 'Tu es nul.' } }
       }
     }
   }

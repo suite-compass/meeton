@@ -25,10 +25,13 @@ Scenes.ajouter({
       cette: 'Cette fois, personne n’attend.',
       texte: 'Je veux du pain. La vendeuse est au comptoir.',
       indice: 'Il n’y a personne devant moi.',
-      convient: 'C',
+      convient: 'BC',
       suites: {
-        A: { suite: 'Il n’y a personne devant moi. Je peux avancer.' },
-        B: { suite: 'Il n’y a personne devant moi. Je peux avancer.' },
+        A: { texte: 'J’attends à l’entrée.',
+             suite: 'Il n’y a personne devant moi. Je peux avancer.' },
+        B: { texte: 'Je demande : « C’est à moi ? »',
+             suite: 'La vendeuse me dit oui. Je peux avancer.',
+             dit: { moi: 'C’est à moi ?', vendeuse: 'Oui !' } },
         C: { suite: 'La vendeuse est libre. Je dis bonjour et je demande du pain.',
              dit: { moi: 'Bonjour ! Une baguette, s’il vous plaît.' } },
         /* Pas dans le cahier des charges : la suite de départ parle d'un autre client. */

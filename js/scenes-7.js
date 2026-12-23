@@ -249,13 +249,16 @@ Scenes.ajouter({
       texte: 'Il ouvre la porte et dit : « C’est à vous ! »',
       dit: { docteur: 'C’est à vous !' },
       indice: 'C’est mon tour.',
-      convient: 'C',
+      convient: 'BC',
       suites: {
-        A: { suite: 'Le docteur m’attend. C’est mon tour.',
+        A: { texte: 'Je continue de lire.',
+             suite: 'Le docteur m’attend. C’est mon tour.',
              pense: { docteur: 'On ne m’entend pas ?' } },
-        B: { suite: 'C’est maintenant. Je peux entrer.',
-             dit: { soignante: 'C’est à vous !' } },
-        C: { suite: 'J’entre. Le docteur me dit bonjour.',
+        B: { texte: 'Je dis : « J’arrive ! »',
+             suite: 'Je me lève. Le docteur m’attend.',
+             dit: { moi: 'J’arrive !' } },
+        C: { texte: 'J’entre.',
+             suite: 'Le docteur me dit bonjour.',
              dit: { docteur: 'Bonjour !' } },
         D: { suite: 'C’était mon tour. Je n’ai pas vu le docteur.' }
       }
@@ -353,9 +356,13 @@ Scenes.ajouter({
       indice: 'Je peux dire oui. Je peux dire non.',
       convient: 'AB',
       suites: {
-        A: { suite: 'Samir le prend doucement.',
+        A: { texte: 'Je dis : « Oui, attention ! »',
+             suite: 'Samir le prend doucement.',
              dit: { samir: 'Je fais attention.' } },
         B: { suite: 'L’avion reste à sa place. Samir joue avec la manette.' },
+        C: { texte: 'Je crie : « Non ! »',
+             suite: 'Samir a peur. Je peux dire non. Mais je ne crie pas.',
+             dit: { moi: 'NON !' } },
         D: { suite: 'Samir attend ma réponse.',
              pense: { samir: 'Oui ou non ?' } }
       }

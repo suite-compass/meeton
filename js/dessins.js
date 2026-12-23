@@ -181,7 +181,8 @@
       v.setAttribute('aria-hidden', 'true');
       return v;
     }
-    const t = !muet && (BULLES[s.id] || {})[cle];
+    /* « 9si » : les bulles du « Et si… ? », quand la réponse change. */
+    const t = !muet && { ...BULLES[s.id], ...(s.si && BULLES[s.id + 'si']) }[cle];
     return Theatre.vignette(choisi(s.id, s.si, 'gestes', cle), t ? { dit: { moi: Scenes.dire(t) } } : {});
   }
 

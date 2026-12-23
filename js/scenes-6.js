@@ -116,7 +116,8 @@ Scenes.ajouter({
         A: { suite: 'Personne n’est gêné. Je choisis le son qui me plaît.' },
         B: { suite: 'Personne n’est gêné. Je choisis le son qui me plaît.' },
         C: { suite: 'Personne n’est gêné. Je choisis le son qui me plaît.' },
-        D: { suite: 'Il n’y a personne à côté de moi.' }
+        D: { texte: 'Je range mon téléphone.',
+             suite: 'Je suis chez moi. Je peux regarder ma vidéo.' }
       }
     }
   }

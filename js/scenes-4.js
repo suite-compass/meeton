@@ -65,9 +65,11 @@ Scenes.ajouter({
         A: { suite: 'Il a besoin de la corde, pas d’un parapluie.' },
         B: { suite: 'Cette fois, il parle d’une vraie corde.',
              dit: { moi: 'Ça veut dire quoi ?', samir: 'La corde, là.' } },
-        C: { suite: 'Samir ne comprend pas. Il voulait seulement la corde.',
-             dit: { moi: 'Tu mens !' } },
-        D: { suite: 'Cette fois, il parle d’une vraie corde.',
+        C: { texte: 'Je dis : « Il ne pleut pas. »',
+             suite: 'Samir ne comprend pas. Il voulait seulement la corde.',
+             dit: { moi: 'Il ne pleut pas.' } },
+        D: { texte: 'Je lui donne la corde.',
+             suite: 'Cette fois, il parle d’une vraie corde.',
              dit: { samir: 'Merci !' } }
       }
     }

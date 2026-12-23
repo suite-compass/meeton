@@ -32,6 +32,7 @@
         [pied('moi', 326, { y: 244, s: .6, loin: { la: [378, 212], coude: 1 } }), pose('sac', 410, 256, { s: .8 }), pose('sursaut', 410, 92, { s: .8 })])
     },
     si: {
+      gestes: { A: { plan: [pose('siege', 142, 104, { s: .92 }), pose('silhouette', 144, 105, { s: .38 }), { qui: 'moi', x: 56, y: 101, s: .38, jambes: 'debout', air: 'inquiet', yeux: [2, 1], pres: 'joue' }] } },
       situation: bus('Le même bus, avec des gens. Une seule place est libre, à côté du monsieur. Je suis debout.', [...plein, 0, monsieur()], [debout()]),
       suites: {
         A: bus('Le bus est plein. Je suis debout et je regarde les places.', [...plein, 0, monsieur()], [debout({ air: 'inquiet', yeux: [2, 1] })]),

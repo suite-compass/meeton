@@ -50,6 +50,10 @@
       D: image('fenetrePluie', 'Je cherche dans un carton vide. Samir me parle.', [samir({ x: 378, air: 'content', loin: { m: [70, -100], coude: 1, main: 'ouverte', angle: -30 } }), moi({ x: 116, baisse: 4, yeux: [2, 4], loin: { la: [204, 272], coude: 1 } }), pose('carton', 224, 302, { s: 1.35 })], { samir: { x: 350 } })
     },
     si: {
+      gestes: {
+        C: avecBulle({ x: 44, air: 'parle' }, { x: 149, y: 14, taille: 19, max: 84 }),
+        D: { plan: [{ qui: 'moi', x: 58, y: 196, s: .74, air: 'content', loin: { la: [120, 104], coude: 1 } }, pose('corde', 146, 112), avec('moi', 118, 104, 0, { s: .74 })] }
+      },
       situation: image('fenetreSoleil', 'Il fait beau. Il y a une corde sur la table. Samir me parle et tend la main.', [samir({ x: 384, air: 'parle', loin: 'tendu' }), moi({ x: 106 }), ...corde], { samir: { x: 340, max: 260 } }),
       suites: {
         A: image('fenetreSoleil', 'J’ai un parapluie à la main. La corde est sur la table. Samir a l’air surpris.', [samir({ x: 390, air: 'surpris' }), moi({ x: 92, loin: { la: [158, 210], coude: 1 } }), ...corde, pose('parapluie', 160, 210, { s: .9 }), avec('moi', 156, 210)]),
@@ -63,7 +67,7 @@
   /* ---- 15. Un cadeau que je n'aime pas ---- */
   const tient = (x, y) => [pose('pull', x, y)];
   const offre = o => [lui('diallo', { x: 366, air: 'content', loin: { la: [284, 236], coude: 1 }, ...o }), pose('pull', 252, 236), avec('diallo', 286, 238, 180, { pouce: 1 })];
-  const recois = (o, d) => [lui('diallo', { x: 372, ...d }), moi({ x: 116, pres: { la: [150, 250], coude: 1 }, loin: { la: [222, 244], coude: 1 }, ...o }), ...tient(186, 244), avec('moi', 152, 252), avec('moi', 220, 246, 180, { pouce: 1 })];
+  const recois = (o, d) => [lui('diallo', { x: 372, ...d }), moi({ x: 116, pres: { la: [150, 250], coude: 1 }, loin: { la: [188, 246], coude: 1 }, ...o }), ...tient(186, 244), avec('moi', 152, 252), avec('moi', 220, 246, 180, { pouce: 1 })];
   const S15 = {
     situation: image('palier', 'Madame Diallo me tend un pull et sourit. J’ai l’air gêné.', [...offre(), moi({ x: 112, air: 'gene' })]),
     gestes: {
@@ -145,6 +149,6 @@
 
   Dessins.ajouter({ 13: S13, 14: S14, 15: S15, 16: S16, 25: S25 }, {
     25: { A: 'Depuis quand ?', B: 'C’est bien, ici ?' },
-    13: { A: 'Et toi ?', B: 'J’arrête ?' }, 14: { B: 'Ça veut dire quoi ?', C: 'Tu mens !' }, 15: { A: 'Merci !', B: 'Merci. Moi, c’est le bleu.', C: 'Il est moche.' }, 16: { B: 'Je peux venir ?' }
+    13: { A: 'Et toi ?', B: 'J’arrête ?' }, 14: { B: 'Ça veut dire quoi ?', C: 'Tu mens !' }, '14si': { C: 'Il ne pleut pas.' }, 15: { A: 'Merci !', B: 'Merci. Moi, c’est le bleu.', C: 'Il est moche.' }, 16: { B: 'Je peux venir ?' }
   });
 })();

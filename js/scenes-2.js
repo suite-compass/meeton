@@ -24,7 +24,8 @@ Scenes.ajouter({
       indice: 'Il n’y a qu’une place libre.',
       convient: 'BC',
       suites: {
-        A: { suite: 'Il n’y a pas d’autre place.' },
+        A: { texte: 'Je cherche une autre place.',
+             suite: 'Il n’y a pas d’autre place.' },
         B: { suite: 'Ça va aussi. Je me tiens à la barre.' },
         C: { suite: 'Il se décale un peu. C’est la seule place, il le comprend.' }
       }

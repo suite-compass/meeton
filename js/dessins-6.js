@@ -61,7 +61,7 @@
     situation: image('piece', 'Sur l’écran de mon téléphone, une photo de Léa. Elle tire la langue. Je souris.', [tel({ air: 'content' }), ecran('Photo', [], { photo: true })]),
     gestes: {
       A: { plan: [{ qui: 'moi', x: 46, y: 196, s: .74, air: 'parle', loin: { la: [112, 134], coude: 1 } }, pose('photoLea', 138, 116, { s: .62 }), avec('moi', 114, 136, 0, { s: .74 })], bulles: { moi: { x: 146, y: 8, cote: true, taille: 18 } } },
-      B: { plan: [{ qui: 'moi', x: 100, y: 196, s: .74, air: 'content', loin: { la: [76, 140], coude: 1, devant: true } }, pose('photoLea', 100, 130, { s: .55 }), avec('moi', 124, 138, 190, { s: .74, pouce: 1 })] },
+      B: { plan: [{ qui: 'moi', x: 100, y: 196, s: .74, air: 'content', pres: { la: [80, 142], coude: -1 }, loin: { la: [106, 140], coude: 1 } }, pose('photoLea', 100, 130, { s: .55 }), avec('moi', 124, 138, 190, { s: .74, pouce: 1 })] },
       C: telMini({ x: 48 }, [pose('photoLea', 126, 52, { s: .7 }), pose('envoi', 176, 52)]),
       D: telMini({ x: 44, air: 'ravi' }, [pose('sms', 137, 34, { lignes: ['C’est pour rire.'] }), pose('photoLea', 126, 104, { s: .55 }), pose('envoi', 170, 104, { s: .9 })])
     },
@@ -106,12 +106,13 @@
       D: salle('Mon téléphone est devant le monsieur. Il a l’air surpris. Son journal est sur ses genoux.', {}, { air: 'content', yeux: [2, 0], pres: 'genoux', loin: { la: [300, 156], coude: 1 } }, { air: 'surpris', yeux: [0, 0] }, [pose('video', 314, 146, { s: 1.1 }), avec('moi', 302, 158, 0, { s: .72 })], [pose('journal', 362, 224, { s: .9 })])
     },
     si: {
+      gestes: { D: { plan: [{ qui: 'moi', x: 52, y: 196, s: .74, yeux: [2, 2], loin: { la: [116, 74], coude: 1 } }, pose('telephone', 130, 64), avec('moi', 115, 74, -12, { s: .74 }), pose('sac', 146, 136, { s: .9 })] } },
       situation: seul('Je suis sur mon canapé, avec mon téléphone. Il n’y a personne d’autre.', {}, portable),
       suites: {
         A: seul('Je suis sur mon canapé. J’ai des écouteurs et je souris.', { air: 'content' }, [...portable, oreillette]),
         B: seul('Je suis sur mon canapé. Le son du téléphone est coupé. Je souris.', { air: 'content' }, [...portable, pose('muet', 330, 110)]),
         C: seul('Je suis sur mon canapé. Des notes de musique sortent du téléphone. Je souris.', { air: 'ravi' }, [...portable, pose('notes', 180, 90, { s: 1.1 }), pose('notes', 324, 90, { s: 1.1 })]),
-        D: seul('Je suis sur mon canapé. Je tends mon téléphone. Il n’y a personne à côté.', { yeux: [2, 0], pres: 'genoux', loin: { la: [304, 170], coude: 1 } }, [pose('video', 318, 160, { s: 1.1 }), avec('moi', 306, 172, 0, { s: .72 })])
+        D: seul('Je suis sur mon canapé. Mon téléphone est dans mon sac. J’ai l’air triste.', { air: 'triste', pres: 'genoux' }, [pose('sac', 340, 222, { s: 1.1 })])
       }
     }
   };

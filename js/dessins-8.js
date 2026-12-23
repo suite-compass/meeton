@@ -24,12 +24,18 @@
       D: image('couloir', '{Maman} ouvre la porte, l’air inquiet. J’ai la main en l’air.', [BAIN({ ouverte: true }), pied('proche', 360, { y: 238, regard: -1, air: 'inquiet', pres: 'coeur' }), pied('moi', 180, { air: 'surpris', loin: { m: [66, -120], coude: 1 } })], { proche: { x: 330, max: 260 } })
     },
     si: {
+      gestes: {
+        A: { plan: [pose('porteBain', 132, 145, { s: .66, ouverte: true }), entier(58, { jambes: 'marche', pres: 'marche' })] },
+        B: { plan: [pose('porteBain', 148, 145, { s: .66, ouverte: true }), entier(46)] },
+        C: { plan: [pose('porteBain', 140, 145, { s: .66, ouverte: true }), entier(70, { yeux: [3, 0], penche: 7 })] },
+        D: { plan: [{ qui: 'moi', x: 86, y: 196, s: .74, air: 'crie', pres: 'crie' }, pose('bruit', 136, 52, { s: 1.3 })] }
+      },
       situation: couloir('Un couloir. La porte de la salle de bain est ouverte. Il n’y a personne.', {}, [], {}, true),
       suites: {
-        A: couloir('Je tape doucement à côté de la porte ouverte. Il n’y a personne.', { x: 210, air: 'content', loin: { la: [292, 176], coude: 1 } }, [pose('toc', 306, 152, { retourne: true })], {}, true),
+        A: image('couloir', 'J’entre dans la salle de bain. Il n’y a personne.', [BAIN({ ouverte: true }), marche(330, { y: 236, air: 'content' })]),
         B: couloir('J’attends devant la porte ouverte. Il n’y a personne.', { air: 'fatigue' }, [], {}, true),
-        C: image('couloir', 'J’entre dans la salle de bain. Il n’y a personne.', [BAIN({ ouverte: true }), marche(330, { y: 236, air: 'content' })]),
-        D: image('couloir', 'Je tape très fort. {Maman} arrive derrière moi, l’air surpris.', [BAIN({ ouverte: true }), pied('proche', 92, { air: 'surpris' }), pied('moi', 214, { air: 'fache', loin: { la: [292, 170], coude: 1 } }), pose('toc', 306, 146, { retourne: true, s: 1.2 })], { proche: { x: 130, max: 260 } })
+        C: couloir('Je regarde dans la salle de bain, par la porte ouverte. Il n’y a personne.', { x: 252, yeux: [3, 0], penche: 7 }, [], {}, true),
+        D: image('couloir', 'Je crie. {Maman} arrive derrière moi, l’air inquiet.', [BAIN({ ouverte: true }), pied('proche', 92, { air: 'inquiet' }), pied('moi', 224, { air: 'crie', pres: 'crie' }), pose('bruit', 274, 130, { s: 1.2 })], { proche: { x: 130, max: 260 } })
       }
     }
   };
@@ -154,6 +160,7 @@
 
   /* ---- 43. Je ne trouve plus mon chemin ---- */
   const seul = (alt, m, plus = [], bulles) => image('trottoir', alt, [moi({ x: 220, ...m }), ...plus], bulles);
+  const tientNoir = { loin: { la: [274, 242], coude: 1 } }, NOIR = [pose('telephoneNoir', 296, 230, { s: 1.6 }), avec('moi', 274, 242, -20)];
   const DOUTE = [pose('question', 296, 110), pose('question', 140, 104, { s: .8 })];
   const S43 = {
     situation: seul('Une rue. Je regarde autour de moi, une main sur la joue.', { air: 'inquiet', yeux: [2, -1], pres: 'joue' }, DOUTE),
@@ -170,8 +177,9 @@
       D: image('trottoir', 'Un panneau « Stop ». Une personne me parle devant une voiture. Je recule.', [pose('voiture', 372, 288, { s: .9 }), pied('inconnue', 290, { y: 232, regard: -1, air: 'content', loin: { m: [70, -90], coude: 1, main: 'tendue' } }), pied('moi', 140, { y: 232, air: 'inquiet', penche: -5, loin: 'stop' }), pose('stop', 52, 74, { s: .62 })], { inconnue: { x: 300 } })
     },
     si: {
-      situation: seul('Une rue. L’écran de mon téléphone est tout noir.', { air: 'surpris', tete: 6, yeux: [2, 2], pres: 'croises' }, [pose('telephoneNoir', 268, 232, { s: 1.6 }), avec('moi', 246, 244, -20)]),
-      suites: { A: seul('J’appuie sur mon téléphone. L’écran reste noir.', { air: 'triste', tete: 6, yeux: [2, 2] }, [pose('telephoneNoir', 268, 232, { s: 1.6 }), avec('moi', 246, 244, -20)]) }
+      gestes: { A: mini({ x: 58, tete: 6, yeux: [2, 3], loin: { la: [118, 112], coude: 1 } }, [pose('telephoneNoir', 134, 100, { s: 1.3 }), avec('moi', 116, 112, -10, { s: .74 })]) },
+      situation: seul('Une rue. L’écran de mon téléphone est tout noir.', { x: 204, air: 'surpris', tete: 6, yeux: [2, 2], ...tientNoir }, NOIR),
+      suites: { A: seul('J’appuie sur mon téléphone. L’écran reste noir.', { x: 204, air: 'triste', tete: 6, yeux: [2, 2], ...tientNoir }, NOIR) }
     }
   };
 
@@ -277,6 +285,7 @@
       D: atelier('Monsieur Martin regarde partout. J’ai l’air gêné.', { regard: 1, tourne: false, air: 'inquiet', yeux: [2, 2], pres: 'joue' }, { air: 'gene' }, [], { martin: { x: 330 } })
     },
     si: {
+      gestes: { B: mini({ x: 60, tete: 6, yeux: [2, 4], loin: { la: [126, 122], coude: 1 } }, [pose('carton', 144, 146)]) },
       situation: image('atelier', 'Mon papier est trop petit. À côté, le carton de papiers est vide.', [moi({ x: 106, air: 'inquiet', yeux: [2, 2] }), ETABLI, ...PETIT(266), pose('carton', 412, 282, { s: 1.1 })]),
       suites: {
         A: atelier('Monsieur Martin me parle et montre la porte.', { air: 'content', pres: { m: [-84, -100], coude: -1, main: 'ouverte', angle: 190, pouce: 1 } }, { air: 'content' }, [pose('papier', 232, 270, { l: 38, h: 26 })], { martin: { x: 350 } }),
@@ -357,12 +366,20 @@
       D: jeu('Je montre Samir du doigt. Il a l’air triste.', { air: 'triste', ...tient }, { air: 'fache', loin: { m: [90, -100], coude: 1, main: 'un' } }, [TAS, ...SIENNES], { moi: { x: 130 } })
     },
     si: {
-      situation: jeu('Samir et moi, on joue aux cartes. Je lève un bras et je souris.', { air: 'neutre', ...tient }, { air: 'ravi', pres: 'ouvert', ...tiens }, [TAS, ...MIENNES, ...SIENNES, pose('etoile', 40, 118, { s: 1.2 }), pose('etoile', 180, 96)])
+      situation: jeu('Samir et moi, on joue aux cartes. Je lève un bras et je souris.', { air: 'neutre', ...tient }, { air: 'ravi', pres: 'ouvert', ...tiens }, [TAS, ...MIENNES, ...SIENNES, pose('etoile', 40, 118, { s: 1.2 }), pose('etoile', 180, 96)]),
+      gestes: {
+        C: mini({ x: 46, air: 'ravi', loin: 'tendu' }, [pose('cartesVolent', 146, 88, { s: .78 })]),
+        D: avecBulle({ air: 'ravi', loin: { m: [72, -96], coude: 1, main: 'un' }, x: 44 }, { taille: 20, max: 90, x: 150, y: 14 })
+      },
+      suites: {
+        C: jeu('Je lance les cartes en riant. Samir a l’air triste.', { air: 'triste' }, { air: 'ravi', loin: 'tendu' }, [pose('cartesVolent', 238, 204, { s: .8 })]),
+        D: jeu('Je montre Samir du doigt en riant. Il a l’air triste.', { air: 'triste', ...tient }, { air: 'ravi', loin: { m: [90, -100], coude: 1, main: 'un' } }, [TAS, ...SIENNES], { moi: { x: 130 } })
+      }
     }
   };
 
   Dessins.ajouter({ 38: S38, 39: S39, 40: S40, 41: S41, 42: S42, 43: S43, 44: S44, 45: S45, 46: S46, 47: S47, 48: S48, 49: S49, 50: S50 }, {
     39: { A: 'Non merci.', D: 'Beurk !' }, 40: { A: 'J’ai cassé ta tasse.', C: 'C’est le chat.' }, 44: { A: 'Pardon.', B: 'Ça va ?' }, 45: { A: 'Je descends.' },
-    48: { A: 'J’en ai besoin.', D: 'Voleur !' }, 49: { A: 'Oui, et toi ?', B: 'Pas trop.' }, 50: { A: 'Bien joué !', B: 'On rejoue ?', D: 'Tu as triché.' }
+    48: { A: 'J’en ai besoin.', D: 'Voleur !' }, 49: { A: 'Oui, et toi ?', B: 'Pas trop.' }, 50: { A: 'Bien joué !', B: 'On rejoue ?', D: 'Tu as triché.' }, '50si': { D: 'Tu es nul.' }
   });
 })();

@@ -29,7 +29,7 @@
   const PLUIE = pose('pluie', 0, 0);
   const PARAPLUIE = [
     carte('trottoir', 'Il pleut. Je suis dans la rue, les bras serrés contre moi.', [pied('moi', 236, { air: 'mal', pres: 'croises', loin: 'croises' }), PLUIE]),
-    carte('trottoir', 'Il pleut. Léa arrive avec un grand parapluie. Elle me parle.', [PLUIE, pied('moi', 96, { air: 'surpris' }), pied('lea', 278, { regard: -1, jambes: 'marche', air: 'ravi', loin: { la: [240, 186], coude: 1 } }), pose('parapluieOuvert', 256, 106, { s: .92 }), petite('lea', 262, 186, 186, { pouce: 1 })], { lea: { ancre: [310, 132], x: 408, y: 80, cote: true } }),
+    carte('trottoir', 'Il pleut. Léa arrive avec un grand parapluie. Elle me parle.', [PLUIE, pied('moi', 96, { air: 'surpris' }), pied('lea', 278, { regard: -1, jambes: 'marche', air: 'ravi', loin: { la: [264, 188], coude: 1 } }), pose('parapluieOuvert', 256, 106, { s: .92 }), petite('lea', 262, 186, 186, { pouce: 1 })], { lea: { ancre: [310, 132], x: 408, y: 80, cote: true } }),
     carte('trottoir', 'Il pleut. Léa et moi, on marche sous le même parapluie.', [PLUIE, marche('moi', 178, { air: 'content', loin: 'repos' }), marche('lea', 296, { air: 'content', pres: { la: [262, 186], coude: 1 } }), pose('parapluieOuvert', 254, 112, { s: 1.16 }), petite('lea', 258, 190, 0)])
   ];
 

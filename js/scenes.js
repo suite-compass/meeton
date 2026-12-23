@@ -128,7 +128,8 @@
           C: { suite: 'Il salue peut-être quelqu’un derrière moi. Je peux répondre, ou non.',
                pense: { moi: 'C’est pour moi ?' } },
           /* Pas dans le cahier des charges : la suite de départ parle de Samir. */
-          D: { suite: 'Des gens se retournent. Et je ne connais pas son nom.',
+          D: { texte: 'Je crie : « Hé ! »',
+               suite: 'Des gens se retournent. On ne se connaît pas.',
                dit: { moi: 'HÉ !' } }
         }
       }
@@ -277,7 +278,8 @@
   }
 
   /* La situation à jouer, prête à afficher. « si » : la même scène, une chose
-     a changé. Les quatre réponses, elles, ne changent pas. */
+     a changé. Les réponses restent les mêmes, sauf si l'une devient impossible (frapper à
+     une porte ouverte) : sa suite porte alors un autre « texte ». */
   function situation(id, si) {
     if (persos.has(id)) return personnelle(persos.get(id));
     /* Une scène de base n'a pas de « Et si… ? », ni de réponse B. */
@@ -286,7 +288,7 @@
     const reponses = {};
     for (const c in s.reponses) {
       const base = s.reponses[c], suite = (si && s.si.suites[c]) || base;
-      reponses[c] = { cle: c, texte: dire(base.texte), suite: dire(suite.suite), dit: direTout(suite.dit), pense: direTout(suite.pense), convient: convient.includes(c) };
+      reponses[c] = { cle: c, texte: dire(suite.texte || base.texte), suite: dire(suite.suite), dit: direTout(suite.dit), pense: direTout(suite.pense), convient: convient.includes(c) };
     }
     return {
       id, si: !!si, titre: dire(si ? s.si.bouton : s.titre), cette: si ? dire(s.si.cette) : '',

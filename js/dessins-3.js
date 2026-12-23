@@ -23,10 +23,11 @@
       D: pain('Je crie au bout de la file. La vendeuse donne du pain à une dame. Les gens se retournent.', [pied('dame', 302, { loin: { la: [350, 186], coude: 1 } }), pied('client', 232, { tourne: true, air: 'surpris' }), pied('cliente', 162, { tourne: true, air: 'surpris' }), pose('baguette', 356, 184, { a: -50 })], pied('moi', 56, { air: 'crie', pres: 'crie' }), { moi: { crie: true, x: 100 } }, { air: 'surpris' })
     },
     si: {
+      gestes: { A: { plan: [{ qui: 'moi', x: 46, y: 98, s: .38, jambes: 'debout' }, pose('comptoir', 164, 84, { s: .6 }), pose('baguettes', 152, 78, { s: .7 })] } },
       situation: pain('La boulangerie est vide. La vendeuse est au comptoir. Je suis à l’entrée.', [], pied('moi', 50)),
       suites: {
         A: pain('Je reste loin du comptoir. Il n’y a personne devant moi.', [], pied('moi', 120)),
-        B: pain('Je regarde autour de moi. Il n’y a personne devant moi.', [], pied('moi', 120, { yeux: [2, 0], air: 'surpris' })),
+        B: pain('Je parle à la vendeuse. Elle me répond et sourit.', [], pied('moi', 150, { air: 'content' }), { moi: { x: 160 }, vendeuse: { x: 400 } }, { air: 'ravi' }),
         C: pain('Je suis au comptoir. La vendeuse me sourit.', [], pied('moi', 286, { air: 'content' }), { moi: { x: 220, max: 230 } }),
         D: pain('Je crie à l’entrée. La vendeuse a l’air surprise.', [], pied('moi', 100, { air: 'crie', pres: 'crie' }), { moi: { crie: true, x: 130 } }, { air: 'surpris' })
       }
@@ -117,6 +118,6 @@
   };
 
   Dessins.ajouter({ 9: S9, 10: S10, 11: S11, 12: S12 }, {
-    9: { B: 'La queue ?', D: 'Une baguette !' }, 10: { A: 'Le lait ?' }, 11: { D: 'Tu sais quoi ?' }, 12: { A: 'Répéter ?', B: 'Me montrer ?', D: 'Oui, oui.' }
+    9: { B: 'La queue ?', D: 'Une baguette !' }, '9si': { B: 'C’est à moi ?' }, 10: { A: 'Le lait ?' }, 11: { D: 'Tu sais quoi ?' }, 12: { A: 'Répéter ?', B: 'Me montrer ?', D: 'Oui, oui.' }
   });
 })();
