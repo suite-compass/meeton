@@ -295,8 +295,28 @@
     };
   }
 
+  /* L'image du menu : trois places vides, et trois cartes mélangées. Les cartes
+     sont celles d'une vraie histoire, sans dire laquelle vient d'abord. */
+  function image() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const case_ = (x, y, plus) => '<rect x="' + x + '" y="' + y + '" width="144" height="102" rx="12" ' + plus + '/>';
+    const X = [12, 168, 324], h = Histoires.histoire('verre');
+    svg.setAttribute('viewBox', '0 0 480 340');
+    svg.setAttribute('class', 'case-dessin');
+    svg.innerHTML = '<rect width="480" height="340" fill="#F1EAF7"/>' + X.map((x, i) =>
+      case_(x, 42, 'fill="#fff" stroke="#7D2590" stroke-width="4" stroke-dasharray="11 8"') +
+      '<text x="' + (x + 72) + '" y="112" text-anchor="middle" font-size="54" font-weight="800" fill="#7D2590">' + (i + 1) + '</text>').join('');
+    [1, 2, 0].forEach((c, i) => {
+      const d = Dessins.carte(h, c, true);
+      Object.entries({ x: X[i], y: 196, width: 144, height: 102 }).forEach(([k, v]) => d.setAttribute(k, v));
+      svg.append(d);
+      svg.insertAdjacentHTML('beforeend', case_(X[i], 196, 'fill="none" stroke="#2A2140" stroke-width="5"'));
+    });
+    return svg;
+  }
+
   Jeux.histoires = {
-    nom: 'Histoires', description: 'Remettre une histoire dans l’ordre.', creer,
+    nom: 'Histoires', description: 'Remettre une histoire dans l’ordre.', creer, image,
     niveaux: ['3 cartes. Le modèle reste visible.', '3 ou 4 cartes. La première est posée.', '4 ou 5 cartes, dans le désordre.', '5 ou 6 cartes, puis une question.']
   };
 })(window);

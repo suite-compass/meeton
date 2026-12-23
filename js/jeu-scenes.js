@@ -290,6 +290,11 @@
 
   Jeux.scenes = {
     nom: 'Scènes', description: 'Choisir quoi faire, et voir la suite.', creer,
+    /* L'image du menu : je me demande quoi faire. */
+    image() {
+      const { moi, lui } = Dessins.outils;
+      return Theatre.dessiner({ decor: 'bus', plan: [lui('dame'), moi({})], style: { taille: 36 } }, { pense: { moi: '?' } });
+    },
     niveaux: ['On regarde d’abord, puis on choisit entre 2 réponses.', '3 réponses, avec un indice.', '4 réponses.', '4 réponses, puis une chose change.']
   };
 })(window);

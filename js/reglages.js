@@ -15,6 +15,7 @@
     moi: Theatre.apparences.map(String),
     proche: Object.keys(Theatre.PROCHES),
     longueur: ['3', '1', '5'],
+    ouverture: ['menu', 'jeu'],
     confort: ['oui', 'non'],
     theme: ['appareil', 'clair', 'sombre']
   };

@@ -298,7 +298,8 @@
   }
 
   Jeux.indices = {
-    nom: 'Indices', description: 'Regarder un signe, et chercher ce qu’il peut vouloir dire.', creer,
+    nom: 'Indices', description: 'Chercher ce qu’un signe peut vouloir dire.', creer,
+    image: () => Dessins.signe(Indices.signe('baille')),
     niveaux: ['On regarde d’abord, puis on choisit entre 2 réponses.', '3 réponses, avec une aide pour regarder.', '4 réponses. Deux sont possibles.', 'Le signe n’est plus décrit. Ensuite, on le touche sur l’image.']
   };
 })(window);

@@ -9,7 +9,7 @@
   const { el, icone } = Serie;
   const ORDRE = ['scenes', 'histoires', 'indices'].filter(c => Jeux[c]);
   const NIVEAUX = ['Avec modèle', 'Avec aide', 'Sans aide', 'Difficile'];
-  let cle = '', instance = null;
+  let cle = '', instance = null, premiere = false;
 
   function choisirJeu(nouveau, options) {
     if (instance) instance.arreter();
@@ -20,6 +20,18 @@
     document.querySelectorAll('.jeu').forEach(b => b.setAttribute('aria-pressed', b.dataset.cle === cle));
     majCommandes();
     instance.nouvelle(options);
+  }
+
+  /* Une carte du menu. Le même jeu reprend là où on l'a laissé : toucher le
+     logo par erreur ne fait rien perdre. Une série finie recommence. */
+  function entrer(c) {
+    Menu.fermer();
+    const vue = $('scene').querySelector('.vue:not([hidden])');
+    if (c === cle && vue && !vue.matches('.vue-fini')) { vue.focus({ preventScroll: true }); return; }
+    if (document.activeElement) document.activeElement.blur();
+    choisirJeu(c, { premiere });
+    premiere = false;
+    Reglages.garderChoix();
   }
 
   function selecteur() {
@@ -234,7 +246,7 @@
   function demarrer() {
     Memoire.surEtat(ok => { $('bandeau-memoire').hidden = ok; });
     $('btn-reessayer').addEventListener('click', () => Memoire.reessayer());
-    const premiere = Memoire.brut('choix') === null;
+    premiere = Memoire.brut('choix') === null;
     MesScenes.charger();   /* avant les réglages : « Mes scènes » est un thème */
     Reglages.charger();
     MesHistoires.charger();
@@ -273,13 +285,16 @@
     ['click', 'keydown'].forEach(t => document.addEventListener(t, Voix.amorcer, { capture: true }));
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
-      instance.touche(e);
+      if (!Menu.ouvert()) instance.touche(e);
     });
 
     selecteur();
     const demande = new URLSearchParams(global.location.search).get('jeu');
-    choisirJeu(ORDRE.includes(demande) ? demande : Reglages.choix.jeu, { premiere });
-    if (premiere) Reglages.garderChoix();
+    /* Un lien direct ouvre son jeu. Sinon c'est le menu, sauf réglage contraire. */
+    Menu.brancher(ORDRE, entrer);
+    if (ORDRE.includes(demande)) entrer(demande);
+    else if (Reglages.valeurs.ouverture === 'jeu') entrer(Reglages.choix.jeu);
+    else Menu.montrer();
   }
 
   demarrer();

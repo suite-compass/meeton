@@ -15,6 +15,11 @@ Meet'On fait partie de la suite [Com'Pass](https://suite-compass.github.io/).
 - **Indices** : regarder un signe, par exemple quelqu'un qui bâille, et chercher
   ce qu'il peut vouloir dire. Huit signes, et toujours plusieurs sens.
 
+Meet'On s'ouvre sur un menu : une carte par jeu, avec une image et une phrase, qui
+peut être lue à voix haute. Le logo Meet'On y ramène à tout moment, et le jeu en
+cours attend là où on l'a laissé. Dans **Réglages**, **À l'ouverture** permet
+d'arriver directement dans le dernier jeu.
+
 Meet'On ne dit jamais « bien » ou « mal » : il montre ce que l'autre peut
 ressentir, puis laisse choisir. Il y a souvent plusieurs réponses possibles, et
 « non » est une bonne réponse.
@@ -85,6 +90,7 @@ Du HTML, du CSS et du JavaScript simples, sans construction ni bibliothèque.
 | `js/dessins.js`, `js/dessins-*.js` | la composition de chaque image |
 | `js/serie.js` | le déroulement commun aux jeux |
 | `js/jeu-scenes.js`, `js/jeu-histoires.js`, `js/jeu-indices.js` | les trois jeux |
+| `js/menu.js` | le menu d'ouverture |
 | `js/mes-personnes.js`, `js/mes-scenes.js`, `js/mes-histoires.js` | ce qu'on crée soi-même |
 | `js/fenetre.js`, `js/choix-image.js` | la fenêtre et le choix d'image communs |
 | `js/imprimer.js` | les cartes à imprimer |
