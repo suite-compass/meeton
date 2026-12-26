@@ -28,6 +28,18 @@ Une série compte trois situations, une seule pour les histoires, puis elle
 s'arrête. Rien n'avance tout seul : on touche **Suivant** quand on est prêt. Si une réponse gêne quelqu'un, on peut
 essayer autre chose, et l'aide arrive au deuxième essai.
 
+Dans **Histoires**, on touche les cartes ou on les fait glisser. Une main montre
+le geste au début, puis s'efface. Deux notes douces disent que ça va ; rien ne
+sonne sinon.
+
+## Le son, le verrou
+
+Le **haut-parleur**, en haut, coupe ou remet le son d'un geste. Tout se change dans
+**Choisir** : le thème, les personnages et le niveau. **Réglages**, puis
+**Verrouiller**, permet de laisser quelqu'un jouer seul : le bouton des réglages
+devient un cadenas. Garder le doigt dessus déverrouille. C'est une protection
+contre les gestes involontaires, pas un contrôle d'accès.
+
 ## Quatre niveaux, choisis librement
 
 **Avec modèle**, **Avec aide**, **Sans aide** et **Difficile**. Chaque jeu garde
@@ -85,6 +97,8 @@ Du HTML, du CSS et du JavaScript simples, sans construction ni bibliothèque.
 |---|---|
 | `index.html` | la page et ses panneaux |
 | `suite.css` | repères communs de la suite, identiques partout |
+| `reperes.css`, `js/reperes.js` | le haut-parleur, le cadenas et la main, identiques dans la suite |
+| `js/glisser.js` | glisser une carte, dans Histoires ; le même que dans Read'On |
 | `css/app.css` | l'apparence de Meet'On |
 | `js/memoire.js` | ce qui est conservé |
 | `js/voix.js` | la lecture à voix haute |

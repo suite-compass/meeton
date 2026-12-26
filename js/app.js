@@ -9,14 +9,15 @@
   const { el, icone } = Serie;
   const ORDRE = ['scenes', 'histoires', 'indices'].filter(c => Jeux[c]);
   const NIVEAUX = ['Avec modèle', 'Avec aide', 'Sans aide', 'Difficile'];
-  let cle = '', instance = null, premiere = false;
+  /* attend : le niveau a changé dans « Choisir », à appliquer en fermant. */
+  let cle = '', instance = null, premiere = false, attend = false;
 
   function choisirJeu(nouveau, options) {
     if (instance) instance.arreter();
     cle = nouveau;
     Reglages.choix.jeu = cle;
     $('scene').dataset.jeu = cle;
-    instance = Jeux[cle].creer($('scene'), { autreChose: ouvrirChoix });
+    instance = Jeux[cle].creer($('scene'), { autreChose: () => (Reglages.verrouille() ? Menu.montrer : ouvrirChoix)() });
     document.querySelectorAll('.jeu').forEach(b => b.setAttribute('aria-pressed', b.dataset.cle === cle));
     majCommandes();
     instance.nouvelle(options);
@@ -49,20 +50,29 @@
   const TITRES = { scenes: 'Thèmes', histoires: 'Choisir une histoire', indices: 'Choisir un signe' };
 
   function majCommandes() {
-    $('texte-themes').textContent = scenes() ? 'Thèmes' : 'Choisir';
-    $('btn-themes').setAttribute('aria-label', TITRES[cle]);
-    const n = Reglages.choix.niveaux[cle];
-    $('texte-niveau').textContent = 'Niveau ' + n;
-    $('btn-niveau').title = NIVEAUX[n - 1];
-    $('btn-niveau').setAttribute('aria-label', 'Niveau ' + n + ', ' + NIVEAUX[n - 1] + '. Changer de niveau');
+    const n = Reglages.choix.niveaux[cle], theme = scenes() ? (Reglages.themes().find(t => t.id === Reglages.choix.theme) || {}).nom || '' : '';
+    $('texte-themes').textContent = TITRES[cle];
+    $('texte-theme').textContent = theme;
+    $('texte-choix').textContent = 'Niveau ' + n + (theme ? ' · ' + theme : '');
+    $('btn-choisir').setAttribute('aria-label', 'Choisir. Niveau ' + n + ', ' + NIVEAUX[n - 1] + (theme ? '. Thème : ' + theme : ''));
+    $('aide-geste').hidden = !histoires();
+    document.querySelectorAll('#choix-niveaux .ligne-niveau').forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === n));
   }
 
-  /* Changer de thème ou de niveau commence une nouvelle série. */
+  /* Commencer ce qu'on vient de choisir. */
+  function lancer(options) {
+    attend = false;
+    $('panneau-choisir').close();
+    instance.nouvelle(options);
+  }
+
+  /* Changer de thème ou de niveau commence une nouvelle série. Le niveau
+     attend « Jouer » : on peut encore choisir une scène ou une histoire. */
   function changer(faire, options) {
     faire(Reglages.choix);
     Reglages.garderChoix();
     majCommandes();
-    instance.nouvelle(options);
+    lancer(options);
   }
 
   /* Un thème entier, ou une scène précise pour commencer : on peut préparer
@@ -83,7 +93,7 @@
       carte.type = 'button';
       carte.append(Dessins.signe(s), el('span', '', s.titre));
       carte.firstChild.setAttribute('aria-hidden', 'true');
-      carte.addEventListener('click', () => { $('panneau-themes').close(); instance.nouvelle({ depuis: id }); });
+      carte.addEventListener('click', () => { $('panneau-themes').close(); lancer({ depuis: id }); });
       grille.append(carte);
     });
     zone.append(el('p', 'aide', 'Les signes du niveau ' + Reglages.choix.niveaux.indices + ' :'), grille);
@@ -99,7 +109,7 @@
       /* La deuxième carte : la première dirait par où commencer. */
       carte.append(Dessins.carte(h, 1), nom);
       carte.firstChild.setAttribute('aria-hidden', 'true');
-      carte.addEventListener('click', () => { $('panneau-themes').close(); instance.nouvelle({ depuis: id }); });
+      carte.addEventListener('click', () => { $('panneau-themes').close(); lancer({ depuis: id }); });
       (h.perso ? mienne : grille).append(carte);
     });
     if (miennes.length) zone.append(el('p', 'aide', 'Mes histoires :'), mienne);
@@ -117,7 +127,8 @@
 
   /* Une histoire personnelle, dès qu'elle est enregistrée ou choisie. */
   function jouerHistoire(id) {
-    if (histoires()) { instance.nouvelle({ depuis: id }); return; }
+    if (Menu.ouvert()) Menu.fermer();
+    if (histoires()) { lancer({ depuis: id }); return; }
     choisirJeu('histoires', { depuis: id });
     Reglages.garderChoix();
   }
@@ -126,7 +137,8 @@
     const c = Reglages.choix;
     c.masques = c.masques.filter(x => x !== 'mes');
     c.theme = 'mes';
-    if (scenes()) instance.nouvelle({ depuis: id }); else choisirJeu('scenes', { depuis: id });
+    if (Menu.ouvert()) Menu.fermer();
+    if (scenes()) lancer({ depuis: id }); else choisirJeu('scenes', { depuis: id });
     Reglages.garderChoix();
   }
 
@@ -134,7 +146,7 @@
   function sceneRetiree() {
     const mienne = scenes() && Reglages.choix.theme === 'mes';
     Reglages.verifierChoix();
-    if (mienne) instance.nouvelle();
+    if (mienne) recommencer();
   }
 
   function listerThemes(zone) {
@@ -212,7 +224,8 @@
     zone.querySelector('button').focus();
   }
 
-  function ouvrirNiveaux() {
+  function ouvrirChoisir() {
+    attend = false;
     const zone = $('choix-niveaux');
     zone.textContent = '';
     NIVEAUX.forEach((nom, i) => {
@@ -221,11 +234,16 @@
       b.setAttribute('aria-pressed', Reglages.choix.niveaux[cle] === i + 1);
       textes.append(el('strong', '', nom), el('small', '', Jeux[cle].niveaux[i]));
       b.append(el('span', 'chiffre', String(i + 1)), textes);
-      b.addEventListener('click', () => { $('panneau-niveaux').close(); changer(c => { c.niveaux[cle] = i + 1; }); });
+      b.addEventListener('click', () => {
+        if (Reglages.choix.niveaux[cle] === i + 1) return;
+        Reglages.choix.niveaux[cle] = i + 1;
+        Reglages.garderChoix();
+        majCommandes();
+        attend = true;
+      });
       zone.append(b);
     });
-    ouvrir('panneau-niveaux');
-    zone.querySelector('[aria-pressed=true]').focus();
+    ouvrir('panneau-choisir');
   }
 
   function ouvrirPersonnages() {
@@ -243,6 +261,20 @@
     ouvrir('panneau-personnages');
   }
 
+  /* Au menu, le jeu en pause ne doit pas parler : il recommencera quand on y
+     reviendra. */
+  function recommencer(options) {
+    if (!instance) return;
+    if (Menu.ouvert()) { instance.arreter(); cle = ''; }
+    else { majCommandes(); instance.nouvelle(options); }
+  }
+
+  /* Une apparence ou un prénom a changé. */
+  function redessiner() {
+    if (Menu.ouvert()) Menu.montrer();
+    if (instance) instance.redessiner();
+  }
+
   function ouvrir(id) { Serie.Lecture.arreter(); $(id).showModal(); $(id).querySelector('.panneau-corps').scrollTop = 0; }
 
   function demarrer() {
@@ -253,7 +285,7 @@
     Reglages.charger();
     MesHistoires.charger();
     Fenetre.brancher();
-    const api = { jouer: jouerHistoire, redessiner: () => instance.redessiner() };
+    const api = { jouer: jouerHistoire, redessiner };
     MesPersonnes.brancher(api);
     MesHistoires.brancher(api);
     MesScenes.brancher({ jouer: jouerScene, retiree: sceneRetiree });
@@ -269,7 +301,18 @@
         if (scenes()) changer(c => { c.theme = suivant; }); else { Reglages.choix.theme = suivant; Reglages.garderChoix(); }
       }
     });
-    $('btn-niveau').addEventListener('click', ouvrirNiveaux);
+    $('btn-choisir').addEventListener('click', ouvrirChoisir);
+    $('panneau-choisir').addEventListener('close', () => { if (attend) lancer(); });
+    /* Une fois la série finie, « Jouer » en commence une autre. */
+    $('panneau-choisir').querySelector('.panneau-pied .plein').addEventListener('click', () => {
+      if ($('scene').querySelector('.vue-fini:not([hidden])')) attend = true;
+    });
+    $('btn-geste').addEventListener('click', () => {
+      if (attend) instance.oublierGeste();
+      const maintenant = !attend;
+      $('panneau-choisir').close();
+      if (maintenant) instance.revoirGeste();
+    });
     $('btn-personnages').addEventListener('click', ouvrirPersonnages);
     $('btn-reglages').addEventListener('click', () => { Serie.Lecture.arreter(); Reglages.ouvrir(); });
     $('suite-info').addEventListener('click', () => $('suite-about').showModal());
@@ -278,13 +321,17 @@
     });
 
     Reglages.brancher(quoi => {
-      if (quoi === 'tout') { Images.photos.vider(); MesScenes.charger(); Reglages.charger(); MesHistoires.charger(); majCommandes(); instance.nouvelle({ premiere: true }); }
-      else if (quoi === 'longueur') instance.nouvelle();
-      else if (quoi === 'moi' || quoi === 'proche') instance.redessiner();
+      if (quoi === 'tout') { Images.photos.vider(); MesScenes.charger(); Reglages.charger(); MesHistoires.charger(); recommencer({ premiere: true }); }
+      else if (quoi === 'longueur') recommencer();
+      else if (quoi === 'moi' || quoi === 'proche') redessiner();
+      else if (quoi === 'son' || quoi === 'voix') Serie.Lecture.arreter();
     });
 
     /* La parole automatique doit avoir été amorcée par un vrai geste. */
-    ['click', 'keydown'].forEach(t => document.addEventListener(t, Voix.amorcer, { capture: true }));
+    ['click', 'keydown'].forEach(t => document.addEventListener(t, () => {
+      Voix.amorcer();
+      if (Reglages.valeurs.son === 'oui') Reperes.amorcer();
+    }, { capture: true }));
     document.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || document.querySelector('dialog[open]')) return;
       if (!Menu.ouvert()) instance.touche(e);

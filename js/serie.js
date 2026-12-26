@@ -35,6 +35,8 @@
     chercher: 'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0 M15.3 15.3 21 21',
     photo: 'M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
     fermer: 'M6 6l12 12M18 6 6 18',
+    cadenas: 'M5 11h14v9.5H5z M8 11V7.8a4 4 0 0 1 8 0V11',
+    main: 'M9 13V5a2 2 0 0 1 4 0v6l5 1.4a2.300 2.300 0 0 1 1.700 2.600l-.700 4.500a2 2 0 0 1-2 1.500h-4a4 4 0 0 1-3.200-1.600L5 15.500a1.800 1.800 0 0 1 2.700-2.300z',
     monter: 'M12 19V5 M6 11l6-6 6 6',
     descendre: 'M12 5v14 M6 13l6 6 6-6',
     copier: 'M8 8h12v12H8z M16 8V4H4v12h4',
@@ -114,6 +116,16 @@
       suite(0);
     }
   };
+
+  /* Ça va : les deux notes d'abord, puis la lecture, jamais l'une sur
+     l'autre. Les mêmes notes que dans Read'On. */
+  function sonner(lire) {
+    Lecture.arreter();
+    if (Reglages.valeurs.son !== 'oui' || Reglages.valeurs.tinte !== 'oui') { lire(); return; }
+    Reperes.tinter();
+    const j = Lecture.jeton;
+    setTimeout(() => { if (j === Lecture.jeton) lire(); }, 480);
+  }
 
   const parle = () => Reglages.valeurs.voix === 'auto' && Voix.possible();
 
@@ -226,6 +238,6 @@
     };
   }
 
-  global.Serie = { creer, bande, el, icone, bouton, melanger, tirerPlace, annoncer, parle, parler, Lecture };
+  global.Serie = { creer, bande, el, icone, bouton, melanger, tirerPlace, annoncer, parle, parler, sonner, Lecture };
   global.Jeux = {};
 })(window);

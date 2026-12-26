@@ -186,14 +186,15 @@
       afficher();
       jeu.scrollTop = 0;
       pied.firstChild.focus({ preventScroll: true });
-      dire(phrasesReponse(), aider);
+      dire(phrasesReponse(), aider, !!q.trouvee);
     }
 
     /* Le premier morceau est ce qu'on vient de toucher : un lecteur d'écran l'a déjà dit. */
-    function dire(phrases, aider) {
+    function dire(phrases, aider, bien) {
       if (aider) phrases.push([q.s.regarde, ligneAide]);
       annoncer(phrases.slice(1).map(p => p[0]).join(' '));
-      if (parle()) Lecture.lire(phrases); else Lecture.arreter();
+      const lire = () => { if (parle()) Lecture.lire(phrases); else Lecture.arreter(); };
+      if (bien) Serie.sonner(lire); else lire();
     }
 
     function revenir() {
@@ -251,7 +252,7 @@
       if (i === 0) { q.zone = true; serie.majRonds(true); } else aider = essayer(i);
       afficher();
       if (q.zone) pied.firstChild.focus({ preventScroll: true });
-      dire(phrasesZone(), aider);
+      dire(phrasesZone(), aider, q.zone);
     }
 
     /* ---- L'aide et l'écoute ---- */

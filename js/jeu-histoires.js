@@ -1,13 +1,16 @@
 /* jeu-histoires.js — remettre une histoire dans l'ordre.
 
    Toucher une carte la pose dans la première place libre ; toucher une carte
-   posée la reprend. « J'ai fini » garde les cartes bien placées et rend les
-   autres. Rien à faire glisser, et rien n'est compté à l'écran. */
+   posée la reprend. On peut aussi les faire glisser, vers la place qu'on
+   veut ; ce n'est jamais obligé. « J'ai fini » garde les cartes bien placées
+   et rend les autres. Rien n'est compté à l'écran. */
 (function (global) {
   'use strict';
 
   const { el, icone, bouton, melanger, tirerPlace, annoncer, parle, parler, Lecture } = Serie;
   const CONSIGNE = 'Remets l’histoire dans l’ordre.';
+  /* La main se montre une fois, jusqu'à ce qu'on recharge la page. */
+  let gesteVu = false;
 
   /* Une petite BD de l'histoire entière, pour la page « Fini ». */
   const bandeDe = cle => () => {
@@ -21,7 +24,11 @@
       tirer, commencer, bandes: () => [bandeDe(q.h.cle)], autreChose: options.autreChose,
       motFin: 'L’histoire est dans l’ordre. Fini.',
       /* À la fin, l'histoire se lit en entier. */
-      finir: ([b]) => { if (parle()) Lecture.lire(b.phrases()); }
+      finir: ([b]) => {
+        const lire = () => { if (parle()) Lecture.lire(b.phrases()); };
+        /* Au niveau 4, les notes ont déjà sonné pour l'ordre et pour la question. */
+        if (niveau === 4 && q.h.question) lire(); else Serie.sonner(lire);
+      }
     });
     const { jeu } = serie.vues;
     jeu.classList.replace('vue-jeu', 'vue-ordre');
@@ -34,6 +41,25 @@
     const modele = el('div', 'modele'), mot = el('p', 'mot'), places = el('ol', 'places'), cartes = el('div', 'cartes');
     const zone = el('div', 'interroge'), pied = el('div', 'pied');
     jeu.append(tete, modele, places, mot, cartes, zone, pied);
+
+    /* Quand l'histoire défile, le doigt doit d'abord pouvoir la faire monter :
+       au doigt, on touche. À la souris, on glisse toujours. */
+    function mesurer() { jeu.classList.toggle('defile', jeu.scrollHeight > jeu.clientHeight + 1); }
+    new ResizeObserver(mesurer).observe(jeu);
+
+    const libres = () => [...places.children].filter((li, i) => q.places[i] === null);
+
+    /* Rend faux si on n'est pas en train de ranger : ce sera pour plus tard. */
+    function montrerGeste(oui) {
+      if (!oui || !q) return false;
+      const de = cartes.querySelectorAll('.poser'), vers = libres()[0];
+      if (q.etape !== 'ordre' || serie.enCours() !== 'jeu' || !de.length || !vers) return false;
+      gesteVu = true;
+      const g = { de: [de[0], de[de.length - 1]], immobile: Reglages.valeurs.confort === 'non' };
+      if (!jeu.classList.contains('defile')) g.vers = vers;
+      Reperes.geste(g);
+      return true;
+    }
 
     /* ---- Une série, c'est une histoire ---- */
     function tirer(derniers, { depuis, premiere }) {
@@ -56,6 +82,7 @@
       serie.montrer('jeu');
       afficher();
       annoncer(h.titre + '. ' + CONSIGNE);
+      montrerGeste(Reglages.valeurs.geste === 'oui' && !gesteVu);
       const figures = [...modele.querySelectorAll('.modele-case')], avant = q;
       const valable = () => q === avant && serie.enCours() === 'jeu' && !q.pile.length && !q.essais;
       if (niveau === 1) parler([[h.titre + '.', titre], ...h.cartes.map((c, i) => [c.voix, figures[i]]), [CONSIGNE, titre]], valable);
@@ -105,6 +132,12 @@
           b.setAttribute('aria-label', 'Place ' + (i + 1) + ' : ' + c.texte + (fixe ? ' Bien placée.' : ' Reprendre cette carte.'));
           if (fixe) b.setAttribute('aria-disabled', 'true');
           b.addEventListener('click', () => reprendre(i));
+          /* Vers une autre place libre, ou de retour avec les autres cartes. */
+          if (!fixe) Glisser.glisser(b, {
+            actif: () => q.etape === 'ordre',
+            zones: () => libres().concat(cartes),
+            deposer: z => z === cartes ? reprendre(i) : deplacer(i, [...places.children].indexOf(z))
+          });
         }
         li.classList.add('pleine');
         li.classList.toggle('fixe', fixe && !question);
@@ -127,6 +160,7 @@
         b.setAttribute('aria-keyshortcuts', String(i + 1));
         b.setAttribute('aria-label', c.texte);
         b.addEventListener('click', () => poser(r));
+        Glisser.glisser(b, { actif: () => q.etape === 'ordre', zones: libres, deposer: z => poser(r, [...places.children].indexOf(z)) });
         d.dataset.rang = r;
         d.classList.toggle('entouree', q.montre === r);
         d.append(b, hautParleur(c.texte, c.voix, d));
@@ -139,6 +173,7 @@
       if (question) { if (q.trouvee) pied.append(bouton('Suivant', 'suivant', serie.avancer, 'plein')); }
       else if (!q.places.includes(null)) pied.append(bouton('J’ai fini', 'coche', verifier, 'plein'));
       pied.hidden = !pied.firstChild;
+      mesurer();
     }
 
     /* Le clavier reste où il était : la carte suivante, ou le bouton du bas. */
@@ -150,12 +185,20 @@
     }
 
     /* ---- Poser, reprendre, vérifier ---- */
-    function poser(r) {
-      const i = q.places.indexOf(null);
-      if (q.etape !== 'ordre' || i < 0 || q.places.includes(r)) return;
+    function poser(r, visee) {
+      const i = visee === undefined ? q.places.indexOf(null) : visee;
+      if (q.etape !== 'ordre' || i < 0 || q.places[i] !== null || q.places.includes(r)) return;
       garderPlace(() => { q.places[i] = r; q.pile.push(r); q.montre = null; q.mot = ''; });
       annoncer('Place ' + (i + 1) + ' : ' + q.h.cartes[r].texte);
       if (parle()) Lecture.lire([[q.h.cartes[r].voix, places.children[i]]]); else Lecture.arreter();
+    }
+
+    function deplacer(i, j) {
+      const r = q.places[i];
+      if (r === null || q.fixes.has(r) || q.places[j] !== null) return;
+      Lecture.arreter();
+      garderPlace(() => { q.places[i] = null; q.places[j] = r; q.montre = null; q.mot = ''; });
+      annoncer('Place ' + (j + 1) + ' : ' + q.h.cartes[r].texte);
     }
 
     function reprendre(i) {
@@ -176,6 +219,7 @@
         garderPlace(() => { q.etape = 'question'; q.montre = null; q.reponses = autres ? ['autre', 'convient'] : ['convient', 'autre']; });
         jeu.scrollTop = 0;
         annoncer('L’histoire est dans l’ordre. ' + q.h.question.texte);
+        Serie.sonner(() => {});
         return;
       }
       garderPlace(() => {
@@ -246,8 +290,11 @@
       garderPlace(() => { if (bien) q.trouvee = true; else q.tentees.add(cle); });
       const texte = bien ? d.suite : d.aide;
       annoncer(texte);
-      if (parle()) Lecture.lire([[d[cle], zone.querySelector('[data-cle="' + cle + '"]')], [texte, zone.querySelector('.suite-question')]]);
-      else Lecture.arreter();
+      const lire = () => {
+        if (parle()) Lecture.lire([[d[cle], zone.querySelector('[data-cle="' + cle + '"]')], [texte, zone.querySelector('.suite-question')]]);
+        else Lecture.arreter();
+      };
+      if (bien) Serie.sonner(lire); else lire();
     }
 
     function ecouter() {
@@ -285,6 +332,8 @@
     return {
       nouvelle: o => serie.nouvelle(o), touche,
       encours: () => q ? q.h.cle : '',
+      revoirGeste() { if (!montrerGeste(true)) gesteVu = false; },
+      oublierGeste() { gesteVu = false; },
       arreter: Lecture.arreter,
       redessiner() {
         if (!q) return;

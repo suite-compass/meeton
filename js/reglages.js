@@ -10,17 +10,20 @@
 
   /* La première valeur est celle par défaut. */
   const PERMIS = {
+    son: ['oui', 'non'],        /* le haut-parleur de l'en-tête : il coupe tout */
+    tinte: ['oui', 'non'],      /* les deux notes quand ça va */
     voix: ['auto', 'demande', 'coupee'],
     debit: ['normal', 'pose'],
     moi: Theatre.apparences.map(String),
     proche: Object.keys(Theatre.PROCHES),
     longueur: ['3', '1', '5'],
+    geste: ['oui', 'non'],      /* la main, au début de « Histoires » */
     ouverture: ['menu', 'jeu'],
     confort: ['oui', 'non'],
     theme: ['appareil', 'clair', 'sombre']
   };
   const reglages = {}, choix = {};
-  let changement = () => {};
+  let changement = () => {}, haut = null, verrou = null;
 
   const parmi = (v, permis) => permis.includes(v) ? v : permis[0];
 
@@ -74,7 +77,8 @@
     Theatre.etat.moi = Number(reglages.moi);
     Theatre.etat.proche = reglages.proche;
     Theatre.etat.prenoms = reglages.prenoms;
-    Voix.couper(reglages.voix === 'coupee');
+    Voix.couper(reglages.son === 'non' || reglages.voix === 'coupee');
+    if (haut) haut.maj();
     Voix.configurer(reglages.voixLocale, reglages.debit);
     majTheme();
     majVoix();
@@ -157,6 +161,8 @@
 
   function brancher(quand) {
     changement = quand;
+    haut = Reperes.son({ coupe: () => reglages.son === 'non', changer: oui => definir('son', oui ? 'non' : 'oui') });
+    verrou = Reperes.verrou({ bouton: $('btn-reglages'), cle: 'meeton.verrou' });
     preparer();
     const panneau = $('panneau-reglages');
     panneau.addEventListener('change', e => {
@@ -185,5 +191,8 @@
     Voix.auChangement(() => { majVoix(); if (panneau.open) remplir(); });
   }
 
-  global.Reglages = { charger, brancher, ouvrir, garderChoix, verifierChoix: () => { relireChoix({ ...choix }); garderChoix(); }, themes, definir, definirPrenom, visagesMoi, visagesProche, choix, valeurs: reglages };
+  /* Verrouillé, rien dans le jeu ne doit mener aux choix. */
+  const verrouille = () => !!verrou && verrou.ferme();
+
+  global.Reglages = { verrouille, charger, brancher, ouvrir, garderChoix, verifierChoix: () => { relireChoix({ ...choix }); garderChoix(); }, themes, definir, definirPrenom, visagesMoi, visagesProche, choix, valeurs: reglages };
 })(window);

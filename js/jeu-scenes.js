@@ -233,8 +233,11 @@
       pied.firstChild.focus({ preventScroll: true });
       const phrase = [voixSuite(r), aussi()].filter(Boolean).join(' '), aider = !r.convient && q.essais === 2 && !!q.s.indice;
       annoncer(phrase + (aider ? ' Un indice : ' + q.s.indice : ''));
-      if (parle()) Lecture.lire(phrasesReponse().concat(aider ? [[q.s.indice, ligneIndice]] : []));
-      else Lecture.arreter();
+      const lire = () => {
+        if (parle()) Lecture.lire(phrasesReponse().concat(aider ? [[q.s.indice, ligneIndice]] : []));
+        else Lecture.arreter();
+      };
+      if (r.convient) Serie.sonner(lire); else lire();
     }
 
     function revenir() {
